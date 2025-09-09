@@ -1,0 +1,7 @@
+node_modules/
+.env
+uploads/*.csv
+sorted/*.csv
+.DS_Store
+*.log
+dist/

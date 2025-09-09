@@ -1,0 +1,2522 @@
+Pharma MCP Bridge WebSocket server started on port 8080
+Started Node.js MCP server: sort
+Started Node.js MCP server: multiply
+Started Python MCP server: pharma
+MCP Server [sort]: Sort CSV MCP Server is running
+MCP Server [multiply]: Multiply CSV MCP Server is running
+Python MCP Server [pharma]: 2025-09-03 23:44:47,753 - __main__ - INFO - Real ML Pharma Drivers MCP Server started
+Python MCP Server [pharma]: 2025-09-03 23:44:47,753 - __main__ - INFO - Received request: initialize
+New WebSocket client connected
+Received from client: {
+  id: 1756958456561,
+  method: 'tools/call',
+  params: {
+    name: 'train_xgboost_model',
+    arguments: {
+      data_path: '/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/uploads/1756958456560-mock_hcp_sales_data.csv',
+      target_column: 'weekly_sales',
+      test_size: 0.2
+    }
+  }
+}
+Python MCP Server [pharma]: 2025-09-04 00:00:56,564 - __main__ - INFO - Received request: tools/call
+Python MCP Server [pharma]: 2025-09-04 00:00:56,564 - __main__ - INFO - Calling real ML tool: train_xgboost_model with args: {'data_path': '/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/uploads/1756958456560-mock_hcp_sales_data.csv', 'target_column': 'weekly_sales', 'test_size': 0.2}
+Python MCP Server [pharma]: 2025-09-04 00:00:56,564 - tools.train_model - INFO - Loading data from /Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/uploads/1756958456560-mock_hcp_sales_data.csv
+Python MCP Server [pharma]: 2025-09-04 00:00:56,569 - utils.data_processor - INFO - Loaded data with shape: (104, 25)
+Python MCP Server [pharma]: 2025-09-04 00:00:56,569 - tools.train_model - INFO - Creating pharmaceutical features
+Python MCP Server [pharma]: 2025-09-04 00:00:56,590 - tools.train_model - INFO - Preparing data for modeling
+Python MCP Server [pharma]: 2025-09-04 00:00:56,591 - utils.data_processor - INFO - Train set: (83, 86), Test set: (21, 86)
+Python MCP Server [pharma]: 2025-09-04 00:00:56,591 - utils.data_processor - INFO - Number of features: 86
+2025-09-04 00:00:56,591 - tools.train_model - INFO - Training XGBoost model
+Python MCP Server [pharma]: 2025-09-04 00:00:57,005 - tools.train_model - INFO - Calculating performance metrics
+Python MCP Server [pharma]: 2025-09-04 00:00:57,006 - tools.train_model - INFO - Model training completed. Test RMSE: 583.26
+Received from client: {
+  id: 1756958457993,
+  method: 'tools/call',
+  params: {
+    name: 'optimize_hyperparameters',
+    arguments: {
+      data_path: '/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/uploads/1756958457991-mock_hcp_sales_data.csv',
+      target_column: 'weekly_sales',
+      n_trials: 50,
+      cv_folds: 5
+    }
+  }
+}
+Python MCP Server [pharma]: 2025-09-04 00:00:57,995 - __main__ - INFO - Received request: tools/call
+Python MCP Server [pharma]: 2025-09-04 00:00:57,995 - __main__ - INFO - Calling real ML tool: optimize_hyperparameters with args: {'data_path': '/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/uploads/1756958457991-mock_hcp_sales_data.csv', 'target_column': 'weekly_sales', 'n_trials': 50, 'cv_folds': 5}
+Python MCP Server [pharma]: 2025-09-04 00:00:57,998 - utils.data_processor - INFO - Loaded data with shape: (104, 25)
+Python MCP Server [pharma]: 2025-09-04 00:00:58,037 - utils.data_processor - INFO - Train set: (83, 86), Test set: (21, 86)
+Python MCP Server [pharma]: 2025-09-04 00:00:58,037 - utils.data_processor - INFO - Number of features: 86
+Python MCP Server [pharma]: 2025-09-04 00:00:58,037 - tools.optimize - INFO - Starting optimization with 50 trials
+Python MCP Server [pharma]: [W 2025-09-04 00:00:58,039] Trial 0 failed with parameters: {'n_estimators': 450, 'max_depth': 10, 'learning_rate': 0.06504856968981275, 'min_child_weight': 12, 'subsample': 0.55, 'colsample_bytree': 0.55, 'gamma': 0.0, 'reg_alpha': 0.5314343038625025, 'reg_lambda': 1.5930522616241016} because of the following error: ModuleNotFoundError('\nCould not find `optuna-integration` for `xgboost`.\nPlease run `pip install optuna-integration[xgboost]`.').
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 5, in <module>
+    from optuna_integration.xgboost import XGBoostPruningCallback
+ModuleNotFoundError: No module named 'optuna_integration'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 132, in _get_module
+    return importlib.import_module("." + module_name, self.__name__)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1030, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1007, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 986, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 680, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 850, in exec_module
+  File "<frozen importlib._bootstrap>", line 228, in _call_with_frames_removed
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 7, in <module>
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format("xgboost"))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 103, in objective
+    callbacks=[optuna.integration.XGBoostPruningCallback(trial, 'validation_0-rmse')]
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 120, in __getattr__
+    module = self._get_module(self._class_to_module[name])
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 134, in _get_module
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format(module_name))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Python MCP Server [pharma]: [W 2025-09-04 00:00:58,058] Trial 0 failed with value None.
+2025-09-04 00:00:58,058 - tools.optimize - ERROR - Error in optimization: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Python MCP Server [pharma]: 2025-09-04 00:00:58,058 - __main__ - ERROR - Real ML tool execution error: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 5, in <module>
+    from optuna_integration.xgboost import XGBoostPruningCallback
+ModuleNotFoundError: No module named 'optuna_integration'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 132, in _get_module
+    return importlib.import_module("." + module_name, self.__name__)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1030, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1007, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 986, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 680, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 850, in exec_module
+  File "<frozen importlib._bootstrap>", line 228, in _call_with_frames_removed
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 7, in <module>
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format("xgboost"))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 196, in handle_tools_call
+    result = await tool_func(**arguments)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 133, in optimize_xgboost_params
+    study.optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/study.py", line 490, in optimize
+    _optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 63, in _optimize
+    _optimize_sequential(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 160, in _optimize_sequential
+    frozen_trial_id = _run_trial(study, func, catch)
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 258, in _run_trial
+    raise func_err
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 103, in objective
+    callbacks=[optuna.integration.XGBoostPruningCallback(trial, 'validation_0-rmse')]
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 120, in __getattr__
+    module = self._get_module(self._class_to_module[name])
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 134, in _get_module
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format(module_name))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Python MCP Server [pharma]: 2025-09-04 00:00:58,069 - __main__ - ERROR - Error processing request: Tool 'optimize_hyperparameters' failed: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 5, in <module>
+    from optuna_integration.xgboost import XGBoostPruningCallback
+ModuleNotFoundError: No module named 'optuna_integration'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 132, in _get_module
+    return importlib.import_module("." + module_name, self.__name__)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1030, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1007, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 986, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 680, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 850, in exec_module
+  File "<frozen importlib._bootstrap>", line 228, in _call_with_frames_removed
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 7, in <module>
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format("xgboost"))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 196, in handle_tools_call
+    result = await tool_func(**arguments)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 133, in optimize_xgboost_params
+    study.optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/study.py", line 490, in optimize
+    _optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 63, in _optimize
+    _optimize_sequential(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 160, in _optimize_sequential
+    frozen_trial_id = _run_trial(study, func, catch)
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 258, in _run_trial
+    raise func_err
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 103, in objective
+    callbacks=[optuna.integration.XGBoostPruningCallback(trial, 'validation_0-rmse')]
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 120, in __getattr__
+    module = self._get_module(self._class_to_module[name])
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 134, in _get_module
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format(module_name))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 374, in process_request
+    result = await handler(params)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 233, in handle_tools_call
+    raise RuntimeError(error_msg) from e
+RuntimeError: Tool 'optimize_hyperparameters' failed: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Error processing message: Error: Tool 'optimize_hyperparameters' failed: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+    at file:///Users/kumarayush/Projects/Simple%20MCP%20v2/gemini-chat-app/mcp-bridge-pharma.js:285:18
+    at Socket.<anonymous> (file:///Users/kumarayush/Projects/Simple%20MCP%20v2/gemini-chat-app/mcp-bridge-pharma.js:122:15)
+    at Socket.emit (node:events:508:28)
+    at addChunk (node:internal/streams/readable:559:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:510:3)
+    at Readable.push (node:internal/streams/readable:390:5)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
+Received from client: {
+  id: 1756958459161,
+  method: 'tools/call',
+  params: {
+    name: 'optimize_hyperparameters',
+    arguments: {
+      data_path: '/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/uploads/1756958459160-mock_hcp_sales_data.csv',
+      target_column: 'weekly_sales',
+      n_trials: 50,
+      cv_folds: 5
+    }
+  }
+}
+Python MCP Server [pharma]: 2025-09-04 00:00:59,163 - __main__ - INFO - Received request: tools/call
+Python MCP Server [pharma]: 2025-09-04 00:00:59,163 - __main__ - INFO - Calling real ML tool: optimize_hyperparameters with args: {'data_path': '/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/uploads/1756958459160-mock_hcp_sales_data.csv', 'target_column': 'weekly_sales', 'n_trials': 50, 'cv_folds': 5}
+Python MCP Server [pharma]: 2025-09-04 00:00:59,167 - utils.data_processor - INFO - Loaded data with shape: (104, 25)
+Python MCP Server [pharma]: 2025-09-04 00:00:59,207 - utils.data_processor - INFO - Train set: (83, 86), Test set: (21, 86)
+Python MCP Server [pharma]: 2025-09-04 00:00:59,207 - utils.data_processor - INFO - Number of features: 86
+Python MCP Server [pharma]: 2025-09-04 00:00:59,207 - tools.optimize - INFO - Starting optimization with 50 trials
+Python MCP Server [pharma]: [W 2025-09-04 00:00:59,208] Trial 0 failed with parameters: {'n_estimators': 450, 'max_depth': 10, 'learning_rate': 0.06504856968981275, 'min_child_weight': 12, 'subsample': 0.55, 'colsample_bytree': 0.55, 'gamma': 0.0, 'reg_alpha': 0.5314343038625025, 'reg_lambda': 1.5930522616241016} because of the following error: ModuleNotFoundError('\nCould not find `optuna-integration` for `xgboost`.\nPlease run `pip install optuna-integration[xgboost]`.').
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 5, in <module>
+    from optuna_integration.xgboost import XGBoostPruningCallback
+ModuleNotFoundError: No module named 'optuna_integration'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 132, in _get_module
+    return importlib.import_module("." + module_name, self.__name__)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1030, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1007, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 986, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 680, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 850, in exec_module
+  File "<frozen importlib._bootstrap>", line 228, in _call_with_frames_removed
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 7, in <module>
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format("xgboost"))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 103, in objective
+    callbacks=[optuna.integration.XGBoostPruningCallback(trial, 'validation_0-rmse')]
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 120, in __getattr__
+    module = self._get_module(self._class_to_module[name])
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 134, in _get_module
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format(module_name))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Python MCP Server [pharma]: [W 2025-09-04 00:00:59,220] Trial 0 failed with value None.
+2025-09-04 00:00:59,220 - tools.optimize - ERROR - Error in optimization: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Python MCP Server [pharma]: 2025-09-04 00:00:59,220 - __main__ - ERROR - Real ML tool execution error: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 5, in <module>
+    from optuna_integration.xgboost import XGBoostPruningCallback
+ModuleNotFoundError: No module named 'optuna_integration'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 132, in _get_module
+    return importlib.import_module("." + module_name, self.__name__)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1030, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1007, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 986, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 680, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 850, in exec_module
+  File "<frozen importlib._bootstrap>", line 228, in _call_with_frames_removed
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 7, in <module>
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format("xgboost"))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 196, in handle_tools_call
+    result = await tool_func(**arguments)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 133, in optimize_xgboost_params
+    study.optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/study.py", line 490, in optimize
+    _optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 63, in _optimize
+    _optimize_sequential(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 160, in _optimize_sequential
+    frozen_trial_id = _run_trial(study, func, catch)
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 258, in _run_trial
+    raise func_err
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 103, in objective
+    callbacks=[optuna.integration.XGBoostPruningCallback(trial, 'validation_0-rmse')]
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 120, in __getattr__
+    module = self._get_module(self._class_to_module[name])
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 134, in _get_module
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format(module_name))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Python MCP Server [pharma]: 2025-09-04 00:00:59,231 - __main__ - ERROR - Error processing request: Tool 'optimize_hyperparameters' failed: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 5, in <module>
+    from optuna_integration.xgboost import XGBoostPruningCallback
+ModuleNotFoundError: No module named 'optuna_integration'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 132, in _get_module
+    return importlib.import_module("." + module_name, self.__name__)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1030, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1007, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 986, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 680, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 850, in exec_module
+  File "<frozen importlib._bootstrap>", line 228, in _call_with_frames_removed
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 7, in <module>
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format("xgboost"))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 196, in handle_tools_call
+    result = await tool_func(**arguments)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 133, in optimize_xgboost_params
+    study.optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/study.py", line 490, in optimize
+    _optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 63, in _optimize
+    _optimize_sequential(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 160, in _optimize_sequential
+    frozen_trial_id = _run_trial(study, func, catch)
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 258, in _run_trial
+    raise func_err
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 103, in objective
+    callbacks=[optuna.integration.XGBoostPruningCallback(trial, 'validation_0-rmse')]
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 120, in __getattr__
+    module = self._get_module(self._class_to_module[name])
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 134, in _get_module
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format(module_name))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 374, in process_request
+    result = await handler(params)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 233, in handle_tools_call
+    raise RuntimeError(error_msg) from e
+RuntimeError: Tool 'optimize_hyperparameters' failed: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Error processing message: Error: Tool 'optimize_hyperparameters' failed: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+    at file:///Users/kumarayush/Projects/Simple%20MCP%20v2/gemini-chat-app/mcp-bridge-pharma.js:285:18
+    at Socket.<anonymous> (file:///Users/kumarayush/Projects/Simple%20MCP%20v2/gemini-chat-app/mcp-bridge-pharma.js:122:15)
+    at Socket.emit (node:events:508:28)
+    at addChunk (node:internal/streams/readable:559:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:510:3)
+    at Readable.push (node:internal/streams/readable:390:5)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
+Received from client: {
+  id: 1756958459676,
+  method: 'tools/call',
+  params: {
+    name: 'optimize_hyperparameters',
+    arguments: {
+      data_path: '/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/uploads/1756958459675-mock_hcp_sales_data.csv',
+      target_column: 'weekly_sales',
+      n_trials: 50,
+      cv_folds: 5
+    }
+  }
+}
+Python MCP Server [pharma]: 2025-09-04 00:00:59,678 - __main__ - INFO - Received request: tools/call
+Python MCP Server [pharma]: 2025-09-04 00:00:59,678 - __main__ - INFO - Calling real ML tool: optimize_hyperparameters with args: {'data_path': '/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/uploads/1756958459675-mock_hcp_sales_data.csv', 'target_column': 'weekly_sales', 'n_trials': 50, 'cv_folds': 5}
+Python MCP Server [pharma]: 2025-09-04 00:00:59,681 - utils.data_processor - INFO - Loaded data with shape: (104, 25)
+Python MCP Server [pharma]: 2025-09-04 00:00:59,720 - utils.data_processor - INFO - Train set: (83, 86), Test set: (21, 86)
+Python MCP Server [pharma]: 2025-09-04 00:00:59,720 - utils.data_processor - INFO - Number of features: 86
+Python MCP Server [pharma]: 2025-09-04 00:00:59,720 - tools.optimize - INFO - Starting optimization with 50 trials
+Python MCP Server [pharma]: [W 2025-09-04 00:00:59,721] Trial 0 failed with parameters: {'n_estimators': 450, 'max_depth': 10, 'learning_rate': 0.06504856968981275, 'min_child_weight': 12, 'subsample': 0.55, 'colsample_bytree': 0.55, 'gamma': 0.0, 'reg_alpha': 0.5314343038625025, 'reg_lambda': 1.5930522616241016} because of the following error: ModuleNotFoundError('\nCould not find `optuna-integration` for `xgboost`.\nPlease run `pip install optuna-integration[xgboost]`.').
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 5, in <module>
+    from optuna_integration.xgboost import XGBoostPruningCallback
+ModuleNotFoundError: No module named 'optuna_integration'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 132, in _get_module
+    return importlib.import_module("." + module_name, self.__name__)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1030, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1007, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 986, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 680, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 850, in exec_module
+  File "<frozen importlib._bootstrap>", line 228, in _call_with_frames_removed
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 7, in <module>
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format("xgboost"))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 103, in objective
+    callbacks=[optuna.integration.XGBoostPruningCallback(trial, 'validation_0-rmse')]
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 120, in __getattr__
+    module = self._get_module(self._class_to_module[name])
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 134, in _get_module
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format(module_name))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Python MCP Server [pharma]: [W 2025-09-04 00:00:59,733] Trial 0 failed with value None.
+2025-09-04 00:00:59,733 - tools.optimize - ERROR - Error in optimization: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Python MCP Server [pharma]: 2025-09-04 00:00:59,733 - __main__ - ERROR - Real ML tool execution error: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 5, in <module>
+    from optuna_integration.xgboost import XGBoostPruningCallback
+ModuleNotFoundError: No module named 'optuna_integration'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 132, in _get_module
+    return importlib.import_module("." + module_name, self.__name__)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1030, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1007, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 986, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 680, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 850, in exec_module
+  File "<frozen importlib._bootstrap>", line 228, in _call_with_frames_removed
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 7, in <module>
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format("xgboost"))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 196, in handle_tools_call
+    result = await tool_func(**arguments)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 133, in optimize_xgboost_params
+    study.optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/study.py", line 490, in optimize
+    _optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 63, in _optimize
+    _optimize_sequential(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 160, in _optimize_sequential
+    frozen_trial_id = _run_trial(study, func, catch)
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 258, in _run_trial
+    raise func_err
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 103, in objective
+    callbacks=[optuna.integration.XGBoostPruningCallback(trial, 'validation_0-rmse')]
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 120, in __getattr__
+    module = self._get_module(self._class_to_module[name])
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 134, in _get_module
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format(module_name))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Python MCP Server [pharma]: 2025-09-04 00:00:59,743 - __main__ - ERROR - Error processing request: Tool 'optimize_hyperparameters' failed: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 5, in <module>
+    from optuna_integration.xgboost import XGBoostPruningCallback
+ModuleNotFoundError: No module named 'optuna_integration'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 132, in _get_module
+    return importlib.import_module("." + module_name, self.__name__)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1030, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1007, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 986, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 680, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 850, in exec_module
+  File "<frozen importlib._bootstrap>", line 228, in _call_with_frames_removed
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 7, in <module>
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format("xgboost"))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 196, in handle_tools_call
+    result = await tool_func(**arguments)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 133, in optimize_xgboost_params
+    study.optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/study.py", line 490, in optimize
+    _optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 63, in _optimize
+    _optimize_sequential(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 160, in _optimize_sequential
+    frozen_trial_id = _run_trial(study, func, catch)
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 258, in _run_trial
+    raise func_err
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 103, in objective
+    callbacks=[optuna.integration.XGBoostPruningCallback(trial, 'validation_0-rmse')]
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 120, in __getattr__
+    module = self._get_module(self._class_to_module[name])
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 134, in _get_module
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format(module_name))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 374, in process_request
+    result = await handler(params)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 233, in handle_tools_call
+    raise RuntimeError(error_msg) from e
+RuntimeError: Tool 'optimize_hyperparameters' failed: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Error processing message: Error: Tool 'optimize_hyperparameters' failed: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+    at file:///Users/kumarayush/Projects/Simple%20MCP%20v2/gemini-chat-app/mcp-bridge-pharma.js:285:18
+    at Socket.<anonymous> (file:///Users/kumarayush/Projects/Simple%20MCP%20v2/gemini-chat-app/mcp-bridge-pharma.js:122:15)
+    at Socket.emit (node:events:508:28)
+    at addChunk (node:internal/streams/readable:559:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:510:3)
+    at Readable.push (node:internal/streams/readable:390:5)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
+Received from client: {
+  id: 1756958460211,
+  method: 'tools/call',
+  params: {
+    name: 'optimize_hyperparameters',
+    arguments: {
+      data_path: '/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/uploads/1756958460210-mock_hcp_sales_data.csv',
+      target_column: 'weekly_sales',
+      n_trials: 50,
+      cv_folds: 5
+    }
+  }
+}
+Python MCP Server [pharma]: 2025-09-04 00:01:00,212 - __main__ - INFO - Received request: tools/call
+Python MCP Server [pharma]: 2025-09-04 00:01:00,212 - __main__ - INFO - Calling real ML tool: optimize_hyperparameters with args: {'data_path': '/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/uploads/1756958460210-mock_hcp_sales_data.csv', 'target_column': 'weekly_sales', 'n_trials': 50, 'cv_folds': 5}
+Python MCP Server [pharma]: 2025-09-04 00:01:00,216 - utils.data_processor - INFO - Loaded data with shape: (104, 25)
+Python MCP Server [pharma]: 2025-09-04 00:01:00,255 - utils.data_processor - INFO - Train set: (83, 86), Test set: (21, 86)
+Python MCP Server [pharma]: 2025-09-04 00:01:00,255 - utils.data_processor - INFO - Number of features: 86
+Python MCP Server [pharma]: 2025-09-04 00:01:00,255 - tools.optimize - INFO - Starting optimization with 50 trials
+Python MCP Server [pharma]: [W 2025-09-04 00:01:00,256] Trial 0 failed with parameters: {'n_estimators': 450, 'max_depth': 10, 'learning_rate': 0.06504856968981275, 'min_child_weight': 12, 'subsample': 0.55, 'colsample_bytree': 0.55, 'gamma': 0.0, 'reg_alpha': 0.5314343038625025, 'reg_lambda': 1.5930522616241016} because of the following error: ModuleNotFoundError('\nCould not find `optuna-integration` for `xgboost`.\nPlease run `pip install optuna-integration[xgboost]`.').
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 5, in <module>
+    from optuna_integration.xgboost import XGBoostPruningCallback
+ModuleNotFoundError: No module named 'optuna_integration'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 132, in _get_module
+    return importlib.import_module("." + module_name, self.__name__)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1030, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1007, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 986, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 680, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 850, in exec_module
+  File "<frozen importlib._bootstrap>", line 228, in _call_with_frames_removed
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 7, in <module>
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format("xgboost"))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 103, in objective
+    callbacks=[optuna.integration.XGBoostPruningCallback(trial, 'validation_0-rmse')]
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 120, in __getattr__
+    module = self._get_module(self._class_to_module[name])
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 134, in _get_module
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format(module_name))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Python MCP Server [pharma]: [W 2025-09-04 00:01:00,267] Trial 0 failed with value None.
+2025-09-04 00:01:00,267 - tools.optimize - ERROR - Error in optimization: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Python MCP Server [pharma]: 2025-09-04 00:01:00,267 - __main__ - ERROR - Real ML tool execution error: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 5, in <module>
+    from optuna_integration.xgboost import XGBoostPruningCallback
+ModuleNotFoundError: No module named 'optuna_integration'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 132, in _get_module
+    return importlib.import_module("." + module_name, self.__name__)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1030, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1007, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 986, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 680, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 850, in exec_module
+  File "<frozen importlib._bootstrap>", line 228, in _call_with_frames_removed
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 7, in <module>
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format("xgboost"))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 196, in handle_tools_call
+    result = await tool_func(**arguments)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 133, in optimize_xgboost_params
+    study.optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/study.py", line 490, in optimize
+    _optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 63, in _optimize
+    _optimize_sequential(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 160, in _optimize_sequential
+    frozen_trial_id = _run_trial(study, func, catch)
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 258, in _run_trial
+    raise func_err
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 103, in objective
+    callbacks=[optuna.integration.XGBoostPruningCallback(trial, 'validation_0-rmse')]
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 120, in __getattr__
+    module = self._get_module(self._class_to_module[name])
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 134, in _get_module
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format(module_name))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Python MCP Server [pharma]: 2025-09-04 00:01:00,277 - __main__ - ERROR - Error processing request: Tool 'optimize_hyperparameters' failed: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 5, in <module>
+    from optuna_integration.xgboost import XGBoostPruningCallback
+ModuleNotFoundError: No module named 'optuna_integration'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 132, in _get_module
+    return importlib.import_module("." + module_name, self.__name__)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1030, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1007, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 986, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 680, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 850, in exec_module
+  File "<frozen importlib._bootstrap>", line 228, in _call_with_frames_removed
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 7, in <module>
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format("xgboost"))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 196, in handle_tools_call
+    result = await tool_func(**arguments)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 133, in optimize_xgboost_params
+    study.optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/study.py", line 490, in optimize
+    _optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 63, in _optimize
+    _optimize_sequential(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 160, in _optimize_sequential
+    frozen_trial_id = _run_trial(study, func, catch)
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 258, in _run_trial
+    raise func_err
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 103, in objective
+    callbacks=[optuna.integration.XGBoostPruningCallback(trial, 'validation_0-rmse')]
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 120, in __getattr__
+    module = self._get_module(self._class_to_module[name])
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 134, in _get_module
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format(module_name))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 374, in process_request
+    result = await handler(params)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 233, in handle_tools_call
+    raise RuntimeError(error_msg) from e
+RuntimeError: Tool 'optimize_hyperparameters' failed: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Error processing message: Error: Tool 'optimize_hyperparameters' failed: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+    at file:///Users/kumarayush/Projects/Simple%20MCP%20v2/gemini-chat-app/mcp-bridge-pharma.js:285:18
+    at Socket.<anonymous> (file:///Users/kumarayush/Projects/Simple%20MCP%20v2/gemini-chat-app/mcp-bridge-pharma.js:122:15)
+    at Socket.emit (node:events:508:28)
+    at addChunk (node:internal/streams/readable:559:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:510:3)
+    at Readable.push (node:internal/streams/readable:390:5)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
+Received from client: {
+  id: 1756958461110,
+  method: 'tools/call',
+  params: {
+    name: 'optimize_hyperparameters',
+    arguments: {
+      data_path: '/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/uploads/1756958461110-mock_hcp_sales_data.csv',
+      target_column: 'weekly_sales',
+      n_trials: 50,
+      cv_folds: 5
+    }
+  }
+}
+Python MCP Server [pharma]: 2025-09-04 00:01:01,112 - __main__ - INFO - Received request: tools/call
+Python MCP Server [pharma]: 2025-09-04 00:01:01,112 - __main__ - INFO - Calling real ML tool: optimize_hyperparameters with args: {'data_path': '/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/uploads/1756958461110-mock_hcp_sales_data.csv', 'target_column': 'weekly_sales', 'n_trials': 50, 'cv_folds': 5}
+Python MCP Server [pharma]: 2025-09-04 00:01:01,115 - utils.data_processor - INFO - Loaded data with shape: (104, 25)
+Python MCP Server [pharma]: 2025-09-04 00:01:01,154 - utils.data_processor - INFO - Train set: (83, 86), Test set: (21, 86)
+Python MCP Server [pharma]: 2025-09-04 00:01:01,154 - utils.data_processor - INFO - Number of features: 86
+Python MCP Server [pharma]: 2025-09-04 00:01:01,154 - tools.optimize - INFO - Starting optimization with 50 trials
+Python MCP Server [pharma]: [W 2025-09-04 00:01:01,155] Trial 0 failed with parameters: {'n_estimators': 450, 'max_depth': 10, 'learning_rate': 0.06504856968981275, 'min_child_weight': 12, 'subsample': 0.55, 'colsample_bytree': 0.55, 'gamma': 0.0, 'reg_alpha': 0.5314343038625025, 'reg_lambda': 1.5930522616241016} because of the following error: ModuleNotFoundError('\nCould not find `optuna-integration` for `xgboost`.\nPlease run `pip install optuna-integration[xgboost]`.').
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 5, in <module>
+    from optuna_integration.xgboost import XGBoostPruningCallback
+ModuleNotFoundError: No module named 'optuna_integration'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 132, in _get_module
+    return importlib.import_module("." + module_name, self.__name__)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1030, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1007, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 986, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 680, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 850, in exec_module
+  File "<frozen importlib._bootstrap>", line 228, in _call_with_frames_removed
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 7, in <module>
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format("xgboost"))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 103, in objective
+    callbacks=[optuna.integration.XGBoostPruningCallback(trial, 'validation_0-rmse')]
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 120, in __getattr__
+    module = self._get_module(self._class_to_module[name])
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 134, in _get_module
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format(module_name))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Python MCP Server [pharma]: [W 2025-09-04 00:01:01,167] Trial 0 failed with value None.
+2025-09-04 00:01:01,167 - tools.optimize - ERROR - Error in optimization: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Python MCP Server [pharma]: 2025-09-04 00:01:01,167 - __main__ - ERROR - Real ML tool execution error: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 5, in <module>
+    from optuna_integration.xgboost import XGBoostPruningCallback
+ModuleNotFoundError: No module named 'optuna_integration'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 132, in _get_module
+    return importlib.import_module("." + module_name, self.__name__)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1030, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1007, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 986, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 680, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 850, in exec_module
+  File "<frozen importlib._bootstrap>", line 228, in _call_with_frames_removed
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 7, in <module>
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format("xgboost"))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 196, in handle_tools_call
+    result = await tool_func(**arguments)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 133, in optimize_xgboost_params
+    study.optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/study.py", line 490, in optimize
+    _optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 63, in _optimize
+    _optimize_sequential(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 160, in _optimize_sequential
+    frozen_trial_id = _run_trial(study, func, catch)
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 258, in _run_trial
+    raise func_err
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 103, in objective
+    callbacks=[optuna.integration.XGBoostPruningCallback(trial, 'validation_0-rmse')]
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 120, in __getattr__
+    module = self._get_module(self._class_to_module[name])
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 134, in _get_module
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format(module_name))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Python MCP Server [pharma]: 2025-09-04 00:01:01,177 - __main__ - ERROR - Error processing request: Tool 'optimize_hyperparameters' failed: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 5, in <module>
+    from optuna_integration.xgboost import XGBoostPruningCallback
+ModuleNotFoundError: No module named 'optuna_integration'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 132, in _get_module
+    return importlib.import_module("." + module_name, self.__name__)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1030, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1007, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 986, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 680, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 850, in exec_module
+  File "<frozen importlib._bootstrap>", line 228, in _call_with_frames_removed
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 7, in <module>
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format("xgboost"))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 196, in handle_tools_call
+    result = await tool_func(**arguments)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 133, in optimize_xgboost_params
+    study.optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/study.py", line 490, in optimize
+    _optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 63, in _optimize
+    _optimize_sequential(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 160, in _optimize_sequential
+    frozen_trial_id = _run_trial(study, func, catch)
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 258, in _run_trial
+    raise func_err
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 103, in objective
+    callbacks=[optuna.integration.XGBoostPruningCallback(trial, 'validation_0-rmse')]
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 120, in __getattr__
+    module = self._get_module(self._class_to_module[name])
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 134, in _get_module
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format(module_name))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 374, in process_request
+    result = await handler(params)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 233, in handle_tools_call
+    raise RuntimeError(error_msg) from e
+RuntimeError: Tool 'optimize_hyperparameters' failed: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Error processing message: Error: Tool 'optimize_hyperparameters' failed: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+    at file:///Users/kumarayush/Projects/Simple%20MCP%20v2/gemini-chat-app/mcp-bridge-pharma.js:285:18
+    at Socket.<anonymous> (file:///Users/kumarayush/Projects/Simple%20MCP%20v2/gemini-chat-app/mcp-bridge-pharma.js:122:15)
+    at Socket.emit (node:events:508:28)
+    at addChunk (node:internal/streams/readable:559:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:510:3)
+    at Readable.push (node:internal/streams/readable:390:5)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
+Received from client: {
+  id: 1756958461778,
+  method: 'tools/call',
+  params: {
+    name: 'optimize_hyperparameters',
+    arguments: {
+      data_path: '/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/uploads/1756958461777-mock_hcp_sales_data.csv',
+      target_column: 'weekly_sales',
+      n_trials: 50,
+      cv_folds: 5
+    }
+  }
+}
+Python MCP Server [pharma]: 2025-09-04 00:01:01,779 - __main__ - INFO - Received request: tools/call
+Python MCP Server [pharma]: 2025-09-04 00:01:01,779 - __main__ - INFO - Calling real ML tool: optimize_hyperparameters with args: {'data_path': '/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/uploads/1756958461777-mock_hcp_sales_data.csv', 'target_column': 'weekly_sales', 'n_trials': 50, 'cv_folds': 5}
+Python MCP Server [pharma]: 2025-09-04 00:01:01,782 - utils.data_processor - INFO - Loaded data with shape: (104, 25)
+Python MCP Server [pharma]: 2025-09-04 00:01:01,820 - utils.data_processor - INFO - Train set: (83, 86), Test set: (21, 86)
+Python MCP Server [pharma]: 2025-09-04 00:01:01,820 - utils.data_processor - INFO - Number of features: 86
+Python MCP Server [pharma]: 2025-09-04 00:01:01,820 - tools.optimize - INFO - Starting optimization with 50 trials
+Python MCP Server [pharma]: [W 2025-09-04 00:01:01,821] Trial 0 failed with parameters: {'n_estimators': 450, 'max_depth': 10, 'learning_rate': 0.06504856968981275, 'min_child_weight': 12, 'subsample': 0.55, 'colsample_bytree': 0.55, 'gamma': 0.0, 'reg_alpha': 0.5314343038625025, 'reg_lambda': 1.5930522616241016} because of the following error: ModuleNotFoundError('\nCould not find `optuna-integration` for `xgboost`.\nPlease run `pip install optuna-integration[xgboost]`.').
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 5, in <module>
+    from optuna_integration.xgboost import XGBoostPruningCallback
+ModuleNotFoundError: No module named 'optuna_integration'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 132, in _get_module
+    return importlib.import_module("." + module_name, self.__name__)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1030, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1007, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 986, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 680, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 850, in exec_module
+  File "<frozen importlib._bootstrap>", line 228, in _call_with_frames_removed
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 7, in <module>
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format("xgboost"))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 103, in objective
+    callbacks=[optuna.integration.XGBoostPruningCallback(trial, 'validation_0-rmse')]
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 120, in __getattr__
+    module = self._get_module(self._class_to_module[name])
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 134, in _get_module
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format(module_name))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Python MCP Server [pharma]: [W 2025-09-04 00:01:01,833] Trial 0 failed with value None.
+2025-09-04 00:01:01,833 - tools.optimize - ERROR - Error in optimization: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Python MCP Server [pharma]: 2025-09-04 00:01:01,833 - __main__ - ERROR - Real ML tool execution error: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 5, in <module>
+    from optuna_integration.xgboost import XGBoostPruningCallback
+ModuleNotFoundError: No module named 'optuna_integration'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 132, in _get_module
+    return importlib.import_module("." + module_name, self.__name__)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1030, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1007, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 986, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 680, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 850, in exec_module
+  File "<frozen importlib._bootstrap>", line 228, in _call_with_frames_removed
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 7, in <module>
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format("xgboost"))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 196, in handle_tools_call
+    result = await tool_func(**arguments)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 133, in optimize_xgboost_params
+    study.optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/study.py", line 490, in optimize
+    _optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 63, in _optimize
+    _optimize_sequential(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 160, in _optimize_sequential
+    frozen_trial_id = _run_trial(study, func, catch)
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 258, in _run_trial
+    raise func_err
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 103, in objective
+    callbacks=[optuna.integration.XGBoostPruningCallback(trial, 'validation_0-rmse')]
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 120, in __getattr__
+    module = self._get_module(self._class_to_module[name])
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 134, in _get_module
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format(module_name))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Python MCP Server [pharma]: 2025-09-04 00:01:01,842 - __main__ - ERROR - Error processing request: Tool 'optimize_hyperparameters' failed: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 5, in <module>
+    from optuna_integration.xgboost import XGBoostPruningCallback
+ModuleNotFoundError: No module named 'optuna_integration'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 132, in _get_module
+    return importlib.import_module("." + module_name, self.__name__)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1030, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1007, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 986, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 680, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 850, in exec_module
+  File "<frozen importlib._bootstrap>", line 228, in _call_with_frames_removed
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 7, in <module>
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format("xgboost"))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 196, in handle_tools_call
+    result = await tool_func(**arguments)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 133, in optimize_xgboost_params
+    study.optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/study.py", line 490, in optimize
+    _optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 63, in _optimize
+    _optimize_sequential(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 160, in _optimize_sequential
+    frozen_trial_id = _run_trial(study, func, catch)
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 258, in _run_trial
+    raise func_err
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 103, in objective
+    callbacks=[optuna.integration.XGBoostPruningCallback(trial, 'validation_0-rmse')]
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 120, in __getattr__
+    module = self._get_module(self._class_to_module[name])
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 134, in _get_module
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format(module_name))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 374, in process_request
+    result = await handler(params)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 233, in handle_tools_call
+    raise RuntimeError(error_msg) from e
+RuntimeError: Tool 'optimize_hyperparameters' failed: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Error processing message: Error: Tool 'optimize_hyperparameters' failed: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+    at file:///Users/kumarayush/Projects/Simple%20MCP%20v2/gemini-chat-app/mcp-bridge-pharma.js:285:18
+    at Socket.<anonymous> (file:///Users/kumarayush/Projects/Simple%20MCP%20v2/gemini-chat-app/mcp-bridge-pharma.js:122:15)
+    at Socket.emit (node:events:508:28)
+    at addChunk (node:internal/streams/readable:559:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:510:3)
+    at Readable.push (node:internal/streams/readable:390:5)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
+Received from client: {
+  id: 1756958462311,
+  method: 'tools/call',
+  params: {
+    name: 'optimize_hyperparameters',
+    arguments: {
+      data_path: '/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/uploads/1756958462310-mock_hcp_sales_data.csv',
+      target_column: 'weekly_sales',
+      n_trials: 50,
+      cv_folds: 5
+    }
+  }
+}
+Python MCP Server [pharma]: 2025-09-04 00:01:02,312 - __main__ - INFO - Received request: tools/call
+Python MCP Server [pharma]: 2025-09-04 00:01:02,312 - __main__ - INFO - Calling real ML tool: optimize_hyperparameters with args: {'data_path': '/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/uploads/1756958462310-mock_hcp_sales_data.csv', 'target_column': 'weekly_sales', 'n_trials': 50, 'cv_folds': 5}
+Python MCP Server [pharma]: 2025-09-04 00:01:02,316 - utils.data_processor - INFO - Loaded data with shape: (104, 25)
+Python MCP Server [pharma]: 2025-09-04 00:01:02,353 - utils.data_processor - INFO - Train set: (83, 86), Test set: (21, 86)
+Python MCP Server [pharma]: 2025-09-04 00:01:02,354 - utils.data_processor - INFO - Number of features: 86
+Python MCP Server [pharma]: 2025-09-04 00:01:02,354 - tools.optimize - INFO - Starting optimization with 50 trials
+Python MCP Server [pharma]: [W 2025-09-04 00:01:02,355] Trial 0 failed with parameters: {'n_estimators': 450, 'max_depth': 10, 'learning_rate': 0.06504856968981275, 'min_child_weight': 12, 'subsample': 0.55, 'colsample_bytree': 0.55, 'gamma': 0.0, 'reg_alpha': 0.5314343038625025, 'reg_lambda': 1.5930522616241016} because of the following error: ModuleNotFoundError('\nCould not find `optuna-integration` for `xgboost`.\nPlease run `pip install optuna-integration[xgboost]`.').
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 5, in <module>
+    from optuna_integration.xgboost import XGBoostPruningCallback
+ModuleNotFoundError: No module named 'optuna_integration'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 132, in _get_module
+    return importlib.import_module("." + module_name, self.__name__)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1030, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1007, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 986, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 680, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 850, in exec_module
+  File "<frozen importlib._bootstrap>", line 228, in _call_with_frames_removed
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 7, in <module>
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format("xgboost"))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 103, in objective
+    callbacks=[optuna.integration.XGBoostPruningCallback(trial, 'validation_0-rmse')]
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 120, in __getattr__
+    module = self._get_module(self._class_to_module[name])
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 134, in _get_module
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format(module_name))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Python MCP Server [pharma]: [W 2025-09-04 00:01:02,367] Trial 0 failed with value None.
+Python MCP Server [pharma]: 2025-09-04 00:01:02,367 - tools.optimize - ERROR - Error in optimization: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Python MCP Server [pharma]: 2025-09-04 00:01:02,367 - __main__ - ERROR - Real ML tool execution error: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 5, in <module>
+    from optuna_integration.xgboost import XGBoostPruningCallback
+ModuleNotFoundError: No module named 'optuna_integration'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 132, in _get_module
+    return importlib.import_module("." + module_name, self.__name__)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1030, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1007, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 986, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 680, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 850, in exec_module
+  File "<frozen importlib._bootstrap>", line 228, in _call_with_frames_removed
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 7, in <module>
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format("xgboost"))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 196, in handle_tools_call
+    result = await tool_func(**arguments)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 133, in optimize_xgboost_params
+    study.optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/study.py", line 490, in optimize
+    _optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 63, in _optimize
+    _optimize_sequential(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 160, in _optimize_sequential
+    frozen_trial_id = _run_trial(study, func, catch)
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 258, in _run_trial
+    raise func_err
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 103, in objective
+    callbacks=[optuna.integration.XGBoostPruningCallback(trial, 'validation_0-rmse')]
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 120, in __getattr__
+    module = self._get_module(self._class_to_module[name])
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 134, in _get_module
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format(module_name))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Python MCP Server [pharma]: 2025-09-04 00:01:02,377 - __main__ - ERROR - Error processing request: Tool 'optimize_hyperparameters' failed: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 5, in <module>
+    from optuna_integration.xgboost import XGBoostPruningCallback
+ModuleNotFoundError: No module named 'optuna_integration'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 132, in _get_module
+    return importlib.import_module("." + module_name, self.__name__)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1030, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1007, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 986, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 680, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 850, in exec_module
+  File "<frozen importlib._bootstrap>", line 228, in _call_with_frames_removed
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 7, in <module>
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format("xgboost"))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 196, in handle_tools_call
+    result = await tool_func(**arguments)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 133, in optimize_xgboost_params
+    study.optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/study.py", line 490, in optimize
+    _optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 63, in _optimize
+    _optimize_sequential(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 160, in _optimize_sequential
+    frozen_trial_id = _run_trial(study, func, catch)
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 258, in _run_trial
+    raise func_err
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 103, in objective
+    callbacks=[optuna.integration.XGBoostPruningCallback(trial, 'validation_0-rmse')]
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 120, in __getattr__
+    module = self._get_module(self._class_to_module[name])
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 134, in _get_module
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format(module_name))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 374, in process_request
+    result = await handler(params)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 233, in handle_tools_call
+    raise RuntimeError(error_msg) from e
+RuntimeError: Tool 'optimize_hyperparameters' failed: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Error processing message: Error: Tool 'optimize_hyperparameters' failed: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+    at file:///Users/kumarayush/Projects/Simple%20MCP%20v2/gemini-chat-app/mcp-bridge-pharma.js:285:18
+    at Socket.<anonymous> (file:///Users/kumarayush/Projects/Simple%20MCP%20v2/gemini-chat-app/mcp-bridge-pharma.js:122:15)
+    at Socket.emit (node:events:508:28)
+    at addChunk (node:internal/streams/readable:559:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:510:3)
+    at Readable.push (node:internal/streams/readable:390:5)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
+Received from client: {
+  id: 1756958462778,
+  method: 'tools/call',
+  params: {
+    name: 'optimize_hyperparameters',
+    arguments: {
+      data_path: '/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/uploads/1756958462777-mock_hcp_sales_data.csv',
+      target_column: 'weekly_sales',
+      n_trials: 50,
+      cv_folds: 5
+    }
+  }
+}
+Python MCP Server [pharma]: 2025-09-04 00:01:02,779 - __main__ - INFO - Received request: tools/call
+2025-09-04 00:01:02,779 - __main__ - INFO - Calling real ML tool: optimize_hyperparameters with args: {'data_path': '/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/uploads/1756958462777-mock_hcp_sales_data.csv', 'target_column': 'weekly_sales', 'n_trials': 50, 'cv_folds': 5}
+Python MCP Server [pharma]: 2025-09-04 00:01:02,783 - utils.data_processor - INFO - Loaded data with shape: (104, 25)
+Python MCP Server [pharma]: 2025-09-04 00:01:02,820 - utils.data_processor - INFO - Train set: (83, 86), Test set: (21, 86)
+Python MCP Server [pharma]: 2025-09-04 00:01:02,821 - utils.data_processor - INFO - Number of features: 86
+Python MCP Server [pharma]: 2025-09-04 00:01:02,821 - tools.optimize - INFO - Starting optimization with 50 trials
+Python MCP Server [pharma]: [W 2025-09-04 00:01:02,822] Trial 0 failed with parameters: {'n_estimators': 450, 'max_depth': 10, 'learning_rate': 0.06504856968981275, 'min_child_weight': 12, 'subsample': 0.55, 'colsample_bytree': 0.55, 'gamma': 0.0, 'reg_alpha': 0.5314343038625025, 'reg_lambda': 1.5930522616241016} because of the following error: ModuleNotFoundError('\nCould not find `optuna-integration` for `xgboost`.\nPlease run `pip install optuna-integration[xgboost]`.').
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 5, in <module>
+    from optuna_integration.xgboost import XGBoostPruningCallback
+ModuleNotFoundError: No module named 'optuna_integration'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 132, in _get_module
+    return importlib.import_module("." + module_name, self.__name__)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1030, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1007, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 986, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 680, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 850, in exec_module
+  File "<frozen importlib._bootstrap>", line 228, in _call_with_frames_removed
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 7, in <module>
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format("xgboost"))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 103, in objective
+    callbacks=[optuna.integration.XGBoostPruningCallback(trial, 'validation_0-rmse')]
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 120, in __getattr__
+    module = self._get_module(self._class_to_module[name])
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 134, in _get_module
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format(module_name))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Python MCP Server [pharma]: [W 2025-09-04 00:01:02,833] Trial 0 failed with value None.
+Python MCP Server [pharma]: 2025-09-04 00:01:02,833 - tools.optimize - ERROR - Error in optimization: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Python MCP Server [pharma]: 2025-09-04 00:01:02,833 - __main__ - ERROR - Real ML tool execution error: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 5, in <module>
+    from optuna_integration.xgboost import XGBoostPruningCallback
+ModuleNotFoundError: No module named 'optuna_integration'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 132, in _get_module
+    return importlib.import_module("." + module_name, self.__name__)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1030, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1007, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 986, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 680, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 850, in exec_module
+  File "<frozen importlib._bootstrap>", line 228, in _call_with_frames_removed
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 7, in <module>
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format("xgboost"))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 196, in handle_tools_call
+    result = await tool_func(**arguments)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 133, in optimize_xgboost_params
+    study.optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/study.py", line 490, in optimize
+    _optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 63, in _optimize
+    _optimize_sequential(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 160, in _optimize_sequential
+    frozen_trial_id = _run_trial(study, func, catch)
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 258, in _run_trial
+    raise func_err
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 103, in objective
+    callbacks=[optuna.integration.XGBoostPruningCallback(trial, 'validation_0-rmse')]
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 120, in __getattr__
+    module = self._get_module(self._class_to_module[name])
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 134, in _get_module
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format(module_name))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Python MCP Server [pharma]: 2025-09-04 00:01:02,843 - __main__ - ERROR - Error processing request: Tool 'optimize_hyperparameters' failed: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 5, in <module>
+    from optuna_integration.xgboost import XGBoostPruningCallback
+ModuleNotFoundError: No module named 'optuna_integration'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 132, in _get_module
+    return importlib.import_module("." + module_name, self.__name__)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1030, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1007, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 986, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 680, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 850, in exec_module
+  File "<frozen importlib._bootstrap>", line 228, in _call_with_frames_removed
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 7, in <module>
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format("xgboost"))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 196, in handle_tools_call
+    result = await tool_func(**arguments)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 133, in optimize_xgboost_params
+    study.optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/study.py", line 490, in optimize
+    _optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 63, in _optimize
+    _optimize_sequential(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 160, in _optimize_sequential
+    frozen_trial_id = _run_trial(study, func, catch)
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 258, in _run_trial
+    raise func_err
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 103, in objective
+    callbacks=[optuna.integration.XGBoostPruningCallback(trial, 'validation_0-rmse')]
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 120, in __getattr__
+    module = self._get_module(self._class_to_module[name])
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 134, in _get_module
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format(module_name))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 374, in process_request
+    result = await handler(params)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 233, in handle_tools_call
+    raise RuntimeError(error_msg) from e
+RuntimeError: Tool 'optimize_hyperparameters' failed: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Error processing message: Error: Tool 'optimize_hyperparameters' failed: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+    at file:///Users/kumarayush/Projects/Simple%20MCP%20v2/gemini-chat-app/mcp-bridge-pharma.js:285:18
+    at Socket.<anonymous> (file:///Users/kumarayush/Projects/Simple%20MCP%20v2/gemini-chat-app/mcp-bridge-pharma.js:122:15)
+    at Socket.emit (node:events:508:28)
+    at addChunk (node:internal/streams/readable:559:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:510:3)
+    at Readable.push (node:internal/streams/readable:390:5)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
+Received from client: {
+  id: 1756958463276,
+  method: 'tools/call',
+  params: {
+    name: 'optimize_hyperparameters',
+    arguments: {
+      data_path: '/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/uploads/1756958463275-mock_hcp_sales_data.csv',
+      target_column: 'weekly_sales',
+      n_trials: 50,
+      cv_folds: 5
+    }
+  }
+}
+Python MCP Server [pharma]: 2025-09-04 00:01:03,278 - __main__ - INFO - Received request: tools/call
+Python MCP Server [pharma]: 2025-09-04 00:01:03,278 - __main__ - INFO - Calling real ML tool: optimize_hyperparameters with args: {'data_path': '/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/uploads/1756958463275-mock_hcp_sales_data.csv', 'target_column': 'weekly_sales', 'n_trials': 50, 'cv_folds': 5}
+Python MCP Server [pharma]: 2025-09-04 00:01:03,281 - utils.data_processor - INFO - Loaded data with shape: (104, 25)
+Python MCP Server [pharma]: 2025-09-04 00:01:03,320 - utils.data_processor - INFO - Train set: (83, 86), Test set: (21, 86)
+Python MCP Server [pharma]: 2025-09-04 00:01:03,320 - utils.data_processor - INFO - Number of features: 86
+Python MCP Server [pharma]: 2025-09-04 00:01:03,320 - tools.optimize - INFO - Starting optimization with 50 trials
+Python MCP Server [pharma]: [W 2025-09-04 00:01:03,322] Trial 0 failed with parameters: {'n_estimators': 450, 'max_depth': 10, 'learning_rate': 0.06504856968981275, 'min_child_weight': 12, 'subsample': 0.55, 'colsample_bytree': 0.55, 'gamma': 0.0, 'reg_alpha': 0.5314343038625025, 'reg_lambda': 1.5930522616241016} because of the following error: ModuleNotFoundError('\nCould not find `optuna-integration` for `xgboost`.\nPlease run `pip install optuna-integration[xgboost]`.').
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 5, in <module>
+    from optuna_integration.xgboost import XGBoostPruningCallback
+ModuleNotFoundError: No module named 'optuna_integration'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 132, in _get_module
+    return importlib.import_module("." + module_name, self.__name__)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1030, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1007, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 986, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 680, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 850, in exec_module
+  File "<frozen importlib._bootstrap>", line 228, in _call_with_frames_removed
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 7, in <module>
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format("xgboost"))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 103, in objective
+    callbacks=[optuna.integration.XGBoostPruningCallback(trial, 'validation_0-rmse')]
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 120, in __getattr__
+    module = self._get_module(self._class_to_module[name])
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 134, in _get_module
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format(module_name))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Python MCP Server [pharma]: [W 2025-09-04 00:01:03,334] Trial 0 failed with value None.
+Python MCP Server [pharma]: 2025-09-04 00:01:03,334 - tools.optimize - ERROR - Error in optimization: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Python MCP Server [pharma]: 2025-09-04 00:01:03,334 - __main__ - ERROR - Real ML tool execution error: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 5, in <module>
+    from optuna_integration.xgboost import XGBoostPruningCallback
+ModuleNotFoundError: No module named 'optuna_integration'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 132, in _get_module
+    return importlib.import_module("." + module_name, self.__name__)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1030, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1007, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 986, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 680, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 850, in exec_module
+  File "<frozen importlib._bootstrap>", line 228, in _call_with_frames_removed
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 7, in <module>
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format("xgboost"))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 196, in handle_tools_call
+    result = await tool_func(**arguments)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 133, in optimize_xgboost_params
+    study.optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/study.py", line 490, in optimize
+    _optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 63, in _optimize
+    _optimize_sequential(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 160, in _optimize_sequential
+    frozen_trial_id = _run_trial(study, func, catch)
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 258, in _run_trial
+    raise func_err
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 103, in objective
+    callbacks=[optuna.integration.XGBoostPruningCallback(trial, 'validation_0-rmse')]
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 120, in __getattr__
+    module = self._get_module(self._class_to_module[name])
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 134, in _get_module
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format(module_name))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Python MCP Server [pharma]: 2025-09-04 00:01:03,344 - __main__ - ERROR - Error processing request: Tool 'optimize_hyperparameters' failed: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 5, in <module>
+    from optuna_integration.xgboost import XGBoostPruningCallback
+ModuleNotFoundError: No module named 'optuna_integration'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 132, in _get_module
+    return importlib.import_module("." + module_name, self.__name__)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1030, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1007, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 986, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 680, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 850, in exec_module
+  File "<frozen importlib._bootstrap>", line 228, in _call_with_frames_removed
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 7, in <module>
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format("xgboost"))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 196, in handle_tools_call
+    result = await tool_func(**arguments)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 133, in optimize_xgboost_params
+    study.optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/study.py", line 490, in optimize
+    _optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 63, in _optimize
+    _optimize_sequential(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 160, in _optimize_sequential
+    frozen_trial_id = _run_trial(study, func, catch)
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 258, in _run_trial
+    raise func_err
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 103, in objective
+    callbacks=[optuna.integration.XGBoostPruningCallback(trial, 'validation_0-rmse')]
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 120, in __getattr__
+    module = self._get_module(self._class_to_module[name])
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 134, in _get_module
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format(module_name))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 374, in process_request
+    result = await handler(params)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 233, in handle_tools_call
+    raise RuntimeError(error_msg) from e
+RuntimeError: Tool 'optimize_hyperparameters' failed: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Error processing message: Error: Tool 'optimize_hyperparameters' failed: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+    at file:///Users/kumarayush/Projects/Simple%20MCP%20v2/gemini-chat-app/mcp-bridge-pharma.js:285:18
+    at Socket.<anonymous> (file:///Users/kumarayush/Projects/Simple%20MCP%20v2/gemini-chat-app/mcp-bridge-pharma.js:122:15)
+    at Socket.emit (node:events:508:28)
+    at addChunk (node:internal/streams/readable:559:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:510:3)
+    at Readable.push (node:internal/streams/readable:390:5)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
+Received from client: {
+  id: 1756958463775,
+  method: 'tools/call',
+  params: {
+    name: 'optimize_hyperparameters',
+    arguments: {
+      data_path: '/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/uploads/1756958463774-mock_hcp_sales_data.csv',
+      target_column: 'weekly_sales',
+      n_trials: 50,
+      cv_folds: 5
+    }
+  }
+}
+Python MCP Server [pharma]: 2025-09-04 00:01:03,776 - __main__ - INFO - Received request: tools/call
+Python MCP Server [pharma]: 2025-09-04 00:01:03,777 - __main__ - INFO - Calling real ML tool: optimize_hyperparameters with args: {'data_path': '/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/uploads/1756958463774-mock_hcp_sales_data.csv', 'target_column': 'weekly_sales', 'n_trials': 50, 'cv_folds': 5}
+Python MCP Server [pharma]: 2025-09-04 00:01:03,780 - utils.data_processor - INFO - Loaded data with shape: (104, 25)
+Python MCP Server [pharma]: 2025-09-04 00:01:03,819 - utils.data_processor - INFO - Train set: (83, 86), Test set: (21, 86)
+Python MCP Server [pharma]: 2025-09-04 00:01:03,819 - utils.data_processor - INFO - Number of features: 86
+Python MCP Server [pharma]: 2025-09-04 00:01:03,820 - tools.optimize - INFO - Starting optimization with 50 trials
+Python MCP Server [pharma]: [W 2025-09-04 00:01:03,821] Trial 0 failed with parameters: {'n_estimators': 450, 'max_depth': 10, 'learning_rate': 0.06504856968981275, 'min_child_weight': 12, 'subsample': 0.55, 'colsample_bytree': 0.55, 'gamma': 0.0, 'reg_alpha': 0.5314343038625025, 'reg_lambda': 1.5930522616241016} because of the following error: ModuleNotFoundError('\nCould not find `optuna-integration` for `xgboost`.\nPlease run `pip install optuna-integration[xgboost]`.').
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 5, in <module>
+    from optuna_integration.xgboost import XGBoostPruningCallback
+ModuleNotFoundError: No module named 'optuna_integration'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 132, in _get_module
+    return importlib.import_module("." + module_name, self.__name__)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1030, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1007, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 986, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 680, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 850, in exec_module
+  File "<frozen importlib._bootstrap>", line 228, in _call_with_frames_removed
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 7, in <module>
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format("xgboost"))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 103, in objective
+    callbacks=[optuna.integration.XGBoostPruningCallback(trial, 'validation_0-rmse')]
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 120, in __getattr__
+    module = self._get_module(self._class_to_module[name])
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 134, in _get_module
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format(module_name))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Python MCP Server [pharma]: [W 2025-09-04 00:01:03,832] Trial 0 failed with value None.
+2025-09-04 00:01:03,832 - tools.optimize - ERROR - Error in optimization: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Python MCP Server [pharma]: 2025-09-04 00:01:03,832 - __main__ - ERROR - Real ML tool execution error: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 5, in <module>
+    from optuna_integration.xgboost import XGBoostPruningCallback
+ModuleNotFoundError: No module named 'optuna_integration'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 132, in _get_module
+    return importlib.import_module("." + module_name, self.__name__)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1030, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1007, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 986, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 680, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 850, in exec_module
+  File "<frozen importlib._bootstrap>", line 228, in _call_with_frames_removed
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 7, in <module>
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format("xgboost"))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 196, in handle_tools_call
+    result = await tool_func(**arguments)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 133, in optimize_xgboost_params
+    study.optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/study.py", line 490, in optimize
+    _optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 63, in _optimize
+    _optimize_sequential(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 160, in _optimize_sequential
+    frozen_trial_id = _run_trial(study, func, catch)
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 258, in _run_trial
+    raise func_err
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 103, in objective
+    callbacks=[optuna.integration.XGBoostPruningCallback(trial, 'validation_0-rmse')]
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 120, in __getattr__
+    module = self._get_module(self._class_to_module[name])
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 134, in _get_module
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format(module_name))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Python MCP Server [pharma]: 2025-09-04 00:01:03,842 - __main__ - ERROR - Error processing request: Tool 'optimize_hyperparameters' failed: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 5, in <module>
+    from optuna_integration.xgboost import XGBoostPruningCallback
+ModuleNotFoundError: No module named 'optuna_integration'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 132, in _get_module
+    return importlib.import_module("." + module_name, self.__name__)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1030, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1007, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 986, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 680, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 850, in exec_module
+  File "<frozen importlib._bootstrap>", line 228, in _call_with_frames_removed
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 7, in <module>
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format("xgboost"))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 196, in handle_tools_call
+    result = await tool_func(**arguments)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 133, in optimize_xgboost_params
+    study.optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/study.py", line 490, in optimize
+    _optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 63, in _optimize
+    _optimize_sequential(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 160, in _optimize_sequential
+    frozen_trial_id = _run_trial(study, func, catch)
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 258, in _run_trial
+    raise func_err
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 103, in objective
+    callbacks=[optuna.integration.XGBoostPruningCallback(trial, 'validation_0-rmse')]
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 120, in __getattr__
+    module = self._get_module(self._class_to_module[name])
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 134, in _get_module
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format(module_name))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 374, in process_request
+    result = await handler(params)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 233, in handle_tools_call
+    raise RuntimeError(error_msg) from e
+RuntimeError: Tool 'optimize_hyperparameters' failed: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Error processing message: Error: Tool 'optimize_hyperparameters' failed: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+    at file:///Users/kumarayush/Projects/Simple%20MCP%20v2/gemini-chat-app/mcp-bridge-pharma.js:285:18
+    at Socket.<anonymous> (file:///Users/kumarayush/Projects/Simple%20MCP%20v2/gemini-chat-app/mcp-bridge-pharma.js:122:15)
+    at Socket.emit (node:events:508:28)
+    at addChunk (node:internal/streams/readable:559:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:510:3)
+    at Readable.push (node:internal/streams/readable:390:5)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
+Received from client: {
+  id: 1756958464245,
+  method: 'tools/call',
+  params: {
+    name: 'optimize_hyperparameters',
+    arguments: {
+      data_path: '/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/uploads/1756958464244-mock_hcp_sales_data.csv',
+      target_column: 'weekly_sales',
+      n_trials: 50,
+      cv_folds: 5
+    }
+  }
+}
+Python MCP Server [pharma]: 2025-09-04 00:01:04,246 - __main__ - INFO - Received request: tools/call
+Python MCP Server [pharma]: 2025-09-04 00:01:04,246 - __main__ - INFO - Calling real ML tool: optimize_hyperparameters with args: {'data_path': '/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/uploads/1756958464244-mock_hcp_sales_data.csv', 'target_column': 'weekly_sales', 'n_trials': 50, 'cv_folds': 5}
+Python MCP Server [pharma]: 2025-09-04 00:01:04,249 - utils.data_processor - INFO - Loaded data with shape: (104, 25)
+Python MCP Server [pharma]: 2025-09-04 00:01:04,287 - utils.data_processor - INFO - Train set: (83, 86), Test set: (21, 86)
+Python MCP Server [pharma]: 2025-09-04 00:01:04,287 - utils.data_processor - INFO - Number of features: 86
+Python MCP Server [pharma]: 2025-09-04 00:01:04,287 - tools.optimize - INFO - Starting optimization with 50 trials
+Python MCP Server [pharma]: [W 2025-09-04 00:01:04,288] Trial 0 failed with parameters: {'n_estimators': 450, 'max_depth': 10, 'learning_rate': 0.06504856968981275, 'min_child_weight': 12, 'subsample': 0.55, 'colsample_bytree': 0.55, 'gamma': 0.0, 'reg_alpha': 0.5314343038625025, 'reg_lambda': 1.5930522616241016} because of the following error: ModuleNotFoundError('\nCould not find `optuna-integration` for `xgboost`.\nPlease run `pip install optuna-integration[xgboost]`.').
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 5, in <module>
+    from optuna_integration.xgboost import XGBoostPruningCallback
+ModuleNotFoundError: No module named 'optuna_integration'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 132, in _get_module
+    return importlib.import_module("." + module_name, self.__name__)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1030, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1007, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 986, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 680, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 850, in exec_module
+  File "<frozen importlib._bootstrap>", line 228, in _call_with_frames_removed
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 7, in <module>
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format("xgboost"))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 103, in objective
+    callbacks=[optuna.integration.XGBoostPruningCallback(trial, 'validation_0-rmse')]
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 120, in __getattr__
+    module = self._get_module(self._class_to_module[name])
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 134, in _get_module
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format(module_name))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Python MCP Server [pharma]: [W 2025-09-04 00:01:04,300] Trial 0 failed with value None.
+Python MCP Server [pharma]: 2025-09-04 00:01:04,300 - tools.optimize - ERROR - Error in optimization: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Python MCP Server [pharma]: 2025-09-04 00:01:04,300 - __main__ - ERROR - Real ML tool execution error: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 5, in <module>
+    from optuna_integration.xgboost import XGBoostPruningCallback
+ModuleNotFoundError: No module named 'optuna_integration'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 132, in _get_module
+    return importlib.import_module("." + module_name, self.__name__)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1030, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1007, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 986, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 680, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 850, in exec_module
+  File "<frozen importlib._bootstrap>", line 228, in _call_with_frames_removed
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 7, in <module>
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format("xgboost"))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 196, in handle_tools_call
+    result = await tool_func(**arguments)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 133, in optimize_xgboost_params
+    study.optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/study.py", line 490, in optimize
+    _optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 63, in _optimize
+    _optimize_sequential(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 160, in _optimize_sequential
+    frozen_trial_id = _run_trial(study, func, catch)
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 258, in _run_trial
+    raise func_err
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 103, in objective
+    callbacks=[optuna.integration.XGBoostPruningCallback(trial, 'validation_0-rmse')]
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 120, in __getattr__
+    module = self._get_module(self._class_to_module[name])
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 134, in _get_module
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format(module_name))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Python MCP Server [pharma]: 2025-09-04 00:01:04,310 - __main__ - ERROR - Error processing request: Tool 'optimize_hyperparameters' failed: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 5, in <module>
+    from optuna_integration.xgboost import XGBoostPruningCallback
+ModuleNotFoundError: No module named 'optuna_integration'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 132, in _get_module
+    return importlib.import_module("." + module_name, self.__name__)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1030, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1007, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 986, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 680, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 850, in exec_module
+  File "<frozen importlib._bootstrap>", line 228, in _call_with_frames_removed
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 7, in <module>
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format("xgboost"))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 196, in handle_tools_call
+    result = await tool_func(**arguments)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 133, in optimize_xgboost_params
+    study.optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/study.py", line 490, in optimize
+    _optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 63, in _optimize
+    _optimize_sequential(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 160, in _optimize_sequential
+    frozen_trial_id = _run_trial(study, func, catch)
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 258, in _run_trial
+    raise func_err
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 103, in objective
+    callbacks=[optuna.integration.XGBoostPruningCallback(trial, 'validation_0-rmse')]
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 120, in __getattr__
+    module = self._get_module(self._class_to_module[name])
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 134, in _get_module
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format(module_name))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 374, in process_request
+    result = await handler(params)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 233, in handle_tools_call
+    raise RuntimeError(error_msg) from e
+RuntimeError: Tool 'optimize_hyperparameters' failed: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Error processing message: Error: Tool 'optimize_hyperparameters' failed: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+    at file:///Users/kumarayush/Projects/Simple%20MCP%20v2/gemini-chat-app/mcp-bridge-pharma.js:285:18
+    at Socket.<anonymous> (file:///Users/kumarayush/Projects/Simple%20MCP%20v2/gemini-chat-app/mcp-bridge-pharma.js:122:15)
+    at Socket.emit (node:events:508:28)
+    at addChunk (node:internal/streams/readable:559:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:510:3)
+    at Readable.push (node:internal/streams/readable:390:5)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
+Received from client: {
+  id: 1756958464727,
+  method: 'tools/call',
+  params: {
+    name: 'optimize_hyperparameters',
+    arguments: {
+      data_path: '/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/uploads/1756958464725-mock_hcp_sales_data.csv',
+      target_column: 'weekly_sales',
+      n_trials: 50,
+      cv_folds: 5
+    }
+  }
+}
+Python MCP Server [pharma]: 2025-09-04 00:01:04,728 - __main__ - INFO - Received request: tools/call
+Python MCP Server [pharma]: 2025-09-04 00:01:04,728 - __main__ - INFO - Calling real ML tool: optimize_hyperparameters with args: {'data_path': '/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/uploads/1756958464725-mock_hcp_sales_data.csv', 'target_column': 'weekly_sales', 'n_trials': 50, 'cv_folds': 5}
+Python MCP Server [pharma]: 2025-09-04 00:01:04,731 - utils.data_processor - INFO - Loaded data with shape: (104, 25)
+Python MCP Server [pharma]: 2025-09-04 00:01:04,770 - utils.data_processor - INFO - Train set: (83, 86), Test set: (21, 86)
+2025-09-04 00:01:04,770 - utils.data_processor - INFO - Number of features: 86
+Python MCP Server [pharma]: 2025-09-04 00:01:04,771 - tools.optimize - INFO - Starting optimization with 50 trials
+Python MCP Server [pharma]: [W 2025-09-04 00:01:04,772] Trial 0 failed with parameters: {'n_estimators': 450, 'max_depth': 10, 'learning_rate': 0.06504856968981275, 'min_child_weight': 12, 'subsample': 0.55, 'colsample_bytree': 0.55, 'gamma': 0.0, 'reg_alpha': 0.5314343038625025, 'reg_lambda': 1.5930522616241016} because of the following error: ModuleNotFoundError('\nCould not find `optuna-integration` for `xgboost`.\nPlease run `pip install optuna-integration[xgboost]`.').
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 5, in <module>
+    from optuna_integration.xgboost import XGBoostPruningCallback
+ModuleNotFoundError: No module named 'optuna_integration'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 132, in _get_module
+    return importlib.import_module("." + module_name, self.__name__)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1030, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1007, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 986, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 680, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 850, in exec_module
+  File "<frozen importlib._bootstrap>", line 228, in _call_with_frames_removed
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 7, in <module>
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format("xgboost"))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 103, in objective
+    callbacks=[optuna.integration.XGBoostPruningCallback(trial, 'validation_0-rmse')]
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 120, in __getattr__
+    module = self._get_module(self._class_to_module[name])
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 134, in _get_module
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format(module_name))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Python MCP Server [pharma]: [W 2025-09-04 00:01:04,784] Trial 0 failed with value None.
+2025-09-04 00:01:04,784 - tools.optimize - ERROR - Error in optimization: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Python MCP Server [pharma]: 2025-09-04 00:01:04,784 - __main__ - ERROR - Real ML tool execution error: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 5, in <module>
+    from optuna_integration.xgboost import XGBoostPruningCallback
+ModuleNotFoundError: No module named 'optuna_integration'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 132, in _get_module
+    return importlib.import_module("." + module_name, self.__name__)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1030, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1007, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 986, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 680, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 850, in exec_module
+  File "<frozen importlib._bootstrap>", line 228, in _call_with_frames_removed
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 7, in <module>
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format("xgboost"))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 196, in handle_tools_call
+    result = await tool_func(**arguments)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 133, in optimize_xgboost_params
+    study.optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/study.py", line 490, in optimize
+    _optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 63, in _optimize
+    _optimize_sequential(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 160, in _optimize_sequential
+    frozen_trial_id = _run_trial(study, func, catch)
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 258, in _run_trial
+    raise func_err
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 103, in objective
+    callbacks=[optuna.integration.XGBoostPruningCallback(trial, 'validation_0-rmse')]
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 120, in __getattr__
+    module = self._get_module(self._class_to_module[name])
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 134, in _get_module
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format(module_name))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Python MCP Server [pharma]: 2025-09-04 00:01:04,794 - __main__ - ERROR - Error processing request: Tool 'optimize_hyperparameters' failed: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 5, in <module>
+    from optuna_integration.xgboost import XGBoostPruningCallback
+ModuleNotFoundError: No module named 'optuna_integration'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 132, in _get_module
+    return importlib.import_module("." + module_name, self.__name__)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1030, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1007, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 986, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 680, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 850, in exec_module
+  File "<frozen importlib._bootstrap>", line 228, in _call_with_frames_removed
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 7, in <module>
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format("xgboost"))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 196, in handle_tools_call
+    result = await tool_func(**arguments)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 133, in optimize_xgboost_params
+    study.optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/study.py", line 490, in optimize
+    _optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 63, in _optimize
+    _optimize_sequential(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 160, in _optimize_sequential
+    frozen_trial_id = _run_trial(study, func, catch)
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 258, in _run_trial
+    raise func_err
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 103, in objective
+    callbacks=[optuna.integration.XGBoostPruningCallback(trial, 'validation_0-rmse')]
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 120, in __getattr__
+    module = self._get_module(self._class_to_module[name])
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 134, in _get_module
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format(module_name))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 374, in process_request
+    result = await handler(params)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 233, in handle_tools_call
+    raise RuntimeError(error_msg) from e
+RuntimeError: Tool 'optimize_hyperparameters' failed: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Error processing message: Error: Tool 'optimize_hyperparameters' failed: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+    at file:///Users/kumarayush/Projects/Simple%20MCP%20v2/gemini-chat-app/mcp-bridge-pharma.js:285:18
+    at Socket.<anonymous> (file:///Users/kumarayush/Projects/Simple%20MCP%20v2/gemini-chat-app/mcp-bridge-pharma.js:122:15)
+    at Socket.emit (node:events:508:28)
+    at addChunk (node:internal/streams/readable:559:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:510:3)
+    at Readable.push (node:internal/streams/readable:390:5)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
+Received from client: {
+  id: 1756958465060,
+  method: 'tools/call',
+  params: {
+    name: 'optimize_hyperparameters',
+    arguments: {
+      data_path: '/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/uploads/1756958465059-mock_hcp_sales_data.csv',
+      target_column: 'weekly_sales',
+      n_trials: 50,
+      cv_folds: 5
+    }
+  }
+}
+Python MCP Server [pharma]: 2025-09-04 00:01:05,061 - __main__ - INFO - Received request: tools/call
+Python MCP Server [pharma]: 2025-09-04 00:01:05,061 - __main__ - INFO - Calling real ML tool: optimize_hyperparameters with args: {'data_path': '/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/uploads/1756958465059-mock_hcp_sales_data.csv', 'target_column': 'weekly_sales', 'n_trials': 50, 'cv_folds': 5}
+Python MCP Server [pharma]: 2025-09-04 00:01:05,064 - utils.data_processor - INFO - Loaded data with shape: (104, 25)
+Python MCP Server [pharma]: 2025-09-04 00:01:05,103 - utils.data_processor - INFO - Train set: (83, 86), Test set: (21, 86)
+Python MCP Server [pharma]: 2025-09-04 00:01:05,103 - utils.data_processor - INFO - Number of features: 86
+Python MCP Server [pharma]: 2025-09-04 00:01:05,103 - tools.optimize - INFO - Starting optimization with 50 trials
+Python MCP Server [pharma]: [W 2025-09-04 00:01:05,104] Trial 0 failed with parameters: {'n_estimators': 450, 'max_depth': 10, 'learning_rate': 0.06504856968981275, 'min_child_weight': 12, 'subsample': 0.55, 'colsample_bytree': 0.55, 'gamma': 0.0, 'reg_alpha': 0.5314343038625025, 'reg_lambda': 1.5930522616241016} because of the following error: ModuleNotFoundError('\nCould not find `optuna-integration` for `xgboost`.\nPlease run `pip install optuna-integration[xgboost]`.').
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 5, in <module>
+    from optuna_integration.xgboost import XGBoostPruningCallback
+ModuleNotFoundError: No module named 'optuna_integration'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 132, in _get_module
+    return importlib.import_module("." + module_name, self.__name__)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1030, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1007, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 986, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 680, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 850, in exec_module
+  File "<frozen importlib._bootstrap>", line 228, in _call_with_frames_removed
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 7, in <module>
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format("xgboost"))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 103, in objective
+    callbacks=[optuna.integration.XGBoostPruningCallback(trial, 'validation_0-rmse')]
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 120, in __getattr__
+    module = self._get_module(self._class_to_module[name])
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 134, in _get_module
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format(module_name))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Python MCP Server [pharma]: [W 2025-09-04 00:01:05,115] Trial 0 failed with value None.
+2025-09-04 00:01:05,115 - tools.optimize - ERROR - Error in optimization: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Python MCP Server [pharma]: 2025-09-04 00:01:05,115 - __main__ - ERROR - Real ML tool execution error: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 5, in <module>
+    from optuna_integration.xgboost import XGBoostPruningCallback
+ModuleNotFoundError: No module named 'optuna_integration'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 132, in _get_module
+    return importlib.import_module("." + module_name, self.__name__)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1030, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1007, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 986, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 680, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 850, in exec_module
+  File "<frozen importlib._bootstrap>", line 228, in _call_with_frames_removed
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 7, in <module>
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format("xgboost"))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 196, in handle_tools_call
+    result = await tool_func(**arguments)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 133, in optimize_xgboost_params
+    study.optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/study.py", line 490, in optimize
+    _optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 63, in _optimize
+    _optimize_sequential(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 160, in _optimize_sequential
+    frozen_trial_id = _run_trial(study, func, catch)
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 258, in _run_trial
+    raise func_err
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 103, in objective
+    callbacks=[optuna.integration.XGBoostPruningCallback(trial, 'validation_0-rmse')]
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 120, in __getattr__
+    module = self._get_module(self._class_to_module[name])
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 134, in _get_module
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format(module_name))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Python MCP Server [pharma]: 2025-09-04 00:01:05,125 - __main__ - ERROR - Error processing request: Tool 'optimize_hyperparameters' failed: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 5, in <module>
+    from optuna_integration.xgboost import XGBoostPruningCallback
+ModuleNotFoundError: No module named 'optuna_integration'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 132, in _get_module
+    return importlib.import_module("." + module_name, self.__name__)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1030, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1007, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 986, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 680, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 850, in exec_module
+  File "<frozen importlib._bootstrap>", line 228, in _call_with_frames_removed
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/xgboost.py", line 7, in <module>
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format("xgboost"))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 196, in handle_tools_call
+    result = await tool_func(**arguments)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 133, in optimize_xgboost_params
+    study.optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/study.py", line 490, in optimize
+    _optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 63, in _optimize
+    _optimize_sequential(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 160, in _optimize_sequential
+    frozen_trial_id = _run_trial(study, func, catch)
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 258, in _run_trial
+    raise func_err
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 103, in objective
+    callbacks=[optuna.integration.XGBoostPruningCallback(trial, 'validation_0-rmse')]
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 120, in __getattr__
+    module = self._get_module(self._class_to_module[name])
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/integration/__init__.py", line 134, in _get_module
+    raise ModuleNotFoundError(_INTEGRATION_IMPORT_ERROR_TEMPLATE.format(module_name))
+ModuleNotFoundError: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 374, in process_request
+    result = await handler(params)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 233, in handle_tools_call
+    raise RuntimeError(error_msg) from e
+RuntimeError: Tool 'optimize_hyperparameters' failed: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+Error processing message: Error: Tool 'optimize_hyperparameters' failed: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+    at file:///Users/kumarayush/Projects/Simple%20MCP%20v2/gemini-chat-app/mcp-bridge-pharma.js:285:18
+    at Socket.<anonymous> (file:///Users/kumarayush/Projects/Simple%20MCP%20v2/gemini-chat-app/mcp-bridge-pharma.js:122:15)
+    at Socket.emit (node:events:508:28)
+    at addChunk (node:internal/streams/readable:559:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:510:3)
+    at Readable.push (node:internal/streams/readable:390:5)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
+Received from client: {
+  id: 1756958465695,
+  method: 'tools/call',
+  params: {
+    name: 'generate_drivers_analysis',
+    arguments: {
+      data_path: '/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/uploads/1756958465694-mock_hcp_sales_data.csv',
+      use_optimized_model: true,
+      top_n_features: 20
+    }
+  }
+}
+Python MCP Server [pharma]: 2025-09-04 00:01:05,696 - __main__ - INFO - Received request: tools/call
+Python MCP Server [pharma]: 2025-09-04 00:01:05,696 - __main__ - INFO - Calling real ML tool: generate_drivers_analysis with args: {'data_path': '/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/uploads/1756958465694-mock_hcp_sales_data.csv', 'use_optimized_model': True, 'top_n_features': 20}
+Python MCP Server [pharma]: 2025-09-04 00:01:05,700 - utils.data_processor - INFO - Loaded data with shape: (104, 25)
+Python MCP Server [pharma]: 2025-09-04 00:01:05,738 - tools.analyze - INFO - Creating SHAP TreeExplainer
+Python MCP Server [pharma]: 2025-09-04 00:01:05,756 - tools.analyze - INFO - Calculating SHAP values
+Python MCP Server [pharma]: 2025-09-04 00:01:05,767 - tools.analyze - INFO - Generating SHAP summary plot
+Python MCP Server [pharma]: 2025-09-04 00:01:06,067 - tools.analyze - INFO - Generating dependence plots
+Received from client: {
+  id: 1756958468021,
+  method: 'tools/call',
+  params: {
+    name: 'create_executive_report',
+    arguments: {
+      output_path: '/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/report_1756958468021.html',
+      include_technical_appendix: true
+    }
+  }
+}
+Python MCP Server [pharma]: 2025-09-04 00:01:08,022 - __main__ - INFO - Received request: tools/call
+Python MCP Server [pharma]: 2025-09-04 00:01:08,022 - __main__ - INFO - Calling real ML tool: create_executive_report with args: {'output_path': '/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/report_1756958468021.html', 'include_technical_appendix': True}
+Python MCP Server [pharma]: 2025-09-04 00:01:08,024 - utils.report_generator - INFO - Report generated successfully at /Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/report_1756958468021.html

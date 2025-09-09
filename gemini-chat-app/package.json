@@ -1,0 +1,27 @@
+{
+  "name": "gemini-csv-sorter",
+  "version": "1.0.0",
+  "description": "Web application with Gemini 2.5 Pro and MCP server integration for CSV sorting",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "bridge": "node mcp-bridge.js",
+    "bridge-multi": "node mcp-bridge-multi.js",
+    "bridge-pharma": "node mcp-bridge-pharma.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.21.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "multer": "^1.4.5-lts.1",
+    "ws": "^8.16.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  },
+  "keywords": ["gemini", "mcp", "csv", "ai"],
+  "author": "",
+  "license": "MIT"
+}

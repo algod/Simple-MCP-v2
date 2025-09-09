@@ -1,0 +1,22 @@
+# Core MCP dependencies
+mcp>=0.1.0
+fastmcp>=0.1.0
+
+# Machine Learning
+xgboost>=1.7.0
+scikit-learn>=1.2.0
+optuna>=3.0.0
+shap>=0.42.0
+
+# Data Processing
+pandas>=1.5.0
+numpy>=1.23.0
+pyarrow>=10.0.0  # For Parquet support
+
+# Visualization
+matplotlib>=3.6.0
+seaborn>=0.12.0
+
+# Utilities
+python-dateutil>=2.8.0
+asyncio>=3.4.3

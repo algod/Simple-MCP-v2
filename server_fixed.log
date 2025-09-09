@@ -1,0 +1,180 @@
+Connected to Pharma MCP Bridge
+Pharma-enabled Gemini chat app running at http://localhost:3000
+MCP Bridge connected and ready
+
+Available endpoints:
+  POST /api/pharma/train - Train XGBoost model
+  POST /api/pharma/optimize - Optimize hyperparameters
+  POST /api/pharma/analyze - Generate drivers analysis
+  POST /api/pharma/report - Create executive report
+  GET /api/pharma/metrics - Get model metrics
+  POST /api/chat - Chat with Gemini about results
+Optimization error: Error: Tool 'optimize_hyperparameters' failed: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+    at WebSocket.responseHandler (file:///Users/kumarayush/Projects/Simple%20MCP%20v2/gemini-chat-app/server-pharma.js:101:20)
+    at WebSocket.emit (node:events:508:28)
+    at Receiver.receiverOnMessage (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/websocket.js:1220:20)
+    at Receiver.emit (node:events:508:28)
+    at Receiver.dataMessage (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/receiver.js:596:14)
+    at Receiver.getData (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/receiver.js:496:10)
+    at Receiver.startLoop (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/receiver.js:167:16)
+    at Receiver._write (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/receiver.js:94:10)
+    at writeOrBuffer (node:internal/streams/writable:570:12)
+    at _write (node:internal/streams/writable:499:10)
+Optimization error: Error: Tool 'optimize_hyperparameters' failed: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+    at WebSocket.responseHandler (file:///Users/kumarayush/Projects/Simple%20MCP%20v2/gemini-chat-app/server-pharma.js:101:20)
+    at WebSocket.emit (node:events:508:28)
+    at Receiver.receiverOnMessage (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/websocket.js:1220:20)
+    at Receiver.emit (node:events:508:28)
+    at Receiver.dataMessage (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/receiver.js:596:14)
+    at Receiver.getData (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/receiver.js:496:10)
+    at Receiver.startLoop (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/receiver.js:167:16)
+    at Receiver._write (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/receiver.js:94:10)
+    at writeOrBuffer (node:internal/streams/writable:570:12)
+    at _write (node:internal/streams/writable:499:10)
+Optimization error: Error: Tool 'optimize_hyperparameters' failed: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+    at WebSocket.responseHandler (file:///Users/kumarayush/Projects/Simple%20MCP%20v2/gemini-chat-app/server-pharma.js:101:20)
+    at WebSocket.emit (node:events:508:28)
+    at Receiver.receiverOnMessage (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/websocket.js:1220:20)
+    at Receiver.emit (node:events:508:28)
+    at Receiver.dataMessage (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/receiver.js:596:14)
+    at Receiver.getData (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/receiver.js:496:10)
+    at Receiver.startLoop (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/receiver.js:167:16)
+    at Receiver._write (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/receiver.js:94:10)
+    at writeOrBuffer (node:internal/streams/writable:570:12)
+    at _write (node:internal/streams/writable:499:10)
+Optimization error: Error: Tool 'optimize_hyperparameters' failed: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+    at WebSocket.responseHandler (file:///Users/kumarayush/Projects/Simple%20MCP%20v2/gemini-chat-app/server-pharma.js:101:20)
+    at WebSocket.emit (node:events:508:28)
+    at Receiver.receiverOnMessage (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/websocket.js:1220:20)
+    at Receiver.emit (node:events:508:28)
+    at Receiver.dataMessage (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/receiver.js:596:14)
+    at Receiver.getData (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/receiver.js:496:10)
+    at Receiver.startLoop (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/receiver.js:167:16)
+    at Receiver._write (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/receiver.js:94:10)
+    at writeOrBuffer (node:internal/streams/writable:570:12)
+    at _write (node:internal/streams/writable:499:10)
+Optimization error: Error: Tool 'optimize_hyperparameters' failed: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+    at WebSocket.responseHandler (file:///Users/kumarayush/Projects/Simple%20MCP%20v2/gemini-chat-app/server-pharma.js:101:20)
+    at WebSocket.emit (node:events:508:28)
+    at Receiver.receiverOnMessage (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/websocket.js:1220:20)
+    at Receiver.emit (node:events:508:28)
+    at Receiver.dataMessage (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/receiver.js:596:14)
+    at Receiver.getData (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/receiver.js:496:10)
+    at Receiver.startLoop (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/receiver.js:167:16)
+    at Receiver._write (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/receiver.js:94:10)
+    at writeOrBuffer (node:internal/streams/writable:570:12)
+    at _write (node:internal/streams/writable:499:10)
+Optimization error: Error: Tool 'optimize_hyperparameters' failed: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+    at WebSocket.responseHandler (file:///Users/kumarayush/Projects/Simple%20MCP%20v2/gemini-chat-app/server-pharma.js:101:20)
+    at WebSocket.emit (node:events:508:28)
+    at Receiver.receiverOnMessage (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/websocket.js:1220:20)
+    at Receiver.emit (node:events:508:28)
+    at Receiver.dataMessage (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/receiver.js:596:14)
+    at Receiver.getData (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/receiver.js:496:10)
+    at Receiver.startLoop (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/receiver.js:167:16)
+    at Receiver._write (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/receiver.js:94:10)
+    at writeOrBuffer (node:internal/streams/writable:570:12)
+    at _write (node:internal/streams/writable:499:10)
+Optimization error: Error: Tool 'optimize_hyperparameters' failed: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+    at WebSocket.responseHandler (file:///Users/kumarayush/Projects/Simple%20MCP%20v2/gemini-chat-app/server-pharma.js:101:20)
+    at WebSocket.emit (node:events:508:28)
+    at Receiver.receiverOnMessage (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/websocket.js:1220:20)
+    at Receiver.emit (node:events:508:28)
+    at Receiver.dataMessage (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/receiver.js:596:14)
+    at Receiver.getData (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/receiver.js:496:10)
+    at Receiver.startLoop (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/receiver.js:167:16)
+    at Receiver._write (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/receiver.js:94:10)
+    at writeOrBuffer (node:internal/streams/writable:570:12)
+    at _write (node:internal/streams/writable:499:10)
+Optimization error: Error: Tool 'optimize_hyperparameters' failed: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+    at WebSocket.responseHandler (file:///Users/kumarayush/Projects/Simple%20MCP%20v2/gemini-chat-app/server-pharma.js:101:20)
+    at WebSocket.emit (node:events:508:28)
+    at Receiver.receiverOnMessage (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/websocket.js:1220:20)
+    at Receiver.emit (node:events:508:28)
+    at Receiver.dataMessage (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/receiver.js:596:14)
+    at Receiver.getData (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/receiver.js:496:10)
+    at Receiver.startLoop (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/receiver.js:167:16)
+    at Receiver._write (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/receiver.js:94:10)
+    at writeOrBuffer (node:internal/streams/writable:570:12)
+    at _write (node:internal/streams/writable:499:10)
+Optimization error: Error: Tool 'optimize_hyperparameters' failed: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+    at WebSocket.responseHandler (file:///Users/kumarayush/Projects/Simple%20MCP%20v2/gemini-chat-app/server-pharma.js:101:20)
+    at WebSocket.emit (node:events:508:28)
+    at Receiver.receiverOnMessage (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/websocket.js:1220:20)
+    at Receiver.emit (node:events:508:28)
+    at Receiver.dataMessage (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/receiver.js:596:14)
+    at Receiver.getData (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/receiver.js:496:10)
+    at Receiver.startLoop (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/receiver.js:167:16)
+    at Receiver._write (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/receiver.js:94:10)
+    at writeOrBuffer (node:internal/streams/writable:570:12)
+    at _write (node:internal/streams/writable:499:10)
+Optimization error: Error: Tool 'optimize_hyperparameters' failed: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+    at WebSocket.responseHandler (file:///Users/kumarayush/Projects/Simple%20MCP%20v2/gemini-chat-app/server-pharma.js:101:20)
+    at WebSocket.emit (node:events:508:28)
+    at Receiver.receiverOnMessage (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/websocket.js:1220:20)
+    at Receiver.emit (node:events:508:28)
+    at Receiver.dataMessage (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/receiver.js:596:14)
+    at Receiver.getData (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/receiver.js:496:10)
+    at Receiver.startLoop (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/receiver.js:167:16)
+    at Receiver._write (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/receiver.js:94:10)
+    at writeOrBuffer (node:internal/streams/writable:570:12)
+    at _write (node:internal/streams/writable:499:10)
+Optimization error: Error: Tool 'optimize_hyperparameters' failed: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+    at WebSocket.responseHandler (file:///Users/kumarayush/Projects/Simple%20MCP%20v2/gemini-chat-app/server-pharma.js:101:20)
+    at WebSocket.emit (node:events:508:28)
+    at Receiver.receiverOnMessage (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/websocket.js:1220:20)
+    at Receiver.emit (node:events:508:28)
+    at Receiver.dataMessage (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/receiver.js:596:14)
+    at Receiver.getData (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/receiver.js:496:10)
+    at Receiver.startLoop (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/receiver.js:167:16)
+    at Receiver._write (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/receiver.js:94:10)
+    at writeOrBuffer (node:internal/streams/writable:570:12)
+    at _write (node:internal/streams/writable:499:10)
+Optimization error: Error: Tool 'optimize_hyperparameters' failed: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+    at WebSocket.responseHandler (file:///Users/kumarayush/Projects/Simple%20MCP%20v2/gemini-chat-app/server-pharma.js:101:20)
+    at WebSocket.emit (node:events:508:28)
+    at Receiver.receiverOnMessage (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/websocket.js:1220:20)
+    at Receiver.emit (node:events:508:28)
+    at Receiver.dataMessage (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/receiver.js:596:14)
+    at Receiver.getData (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/receiver.js:496:10)
+    at Receiver.startLoop (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/receiver.js:167:16)
+    at Receiver._write (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/receiver.js:94:10)
+    at writeOrBuffer (node:internal/streams/writable:570:12)
+    at _write (node:internal/streams/writable:499:10)
+Optimization error: Error: Tool 'optimize_hyperparameters' failed: 
+Could not find `optuna-integration` for `xgboost`.
+Please run `pip install optuna-integration[xgboost]`.
+    at WebSocket.responseHandler (file:///Users/kumarayush/Projects/Simple%20MCP%20v2/gemini-chat-app/server-pharma.js:101:20)
+    at WebSocket.emit (node:events:508:28)
+    at Receiver.receiverOnMessage (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/websocket.js:1220:20)
+    at Receiver.emit (node:events:508:28)
+    at Receiver.dataMessage (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/receiver.js:596:14)
+    at Receiver.getData (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/receiver.js:496:10)
+    at Receiver.startLoop (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/receiver.js:167:16)
+    at Receiver._write (/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/node_modules/ws/lib/receiver.js:94:10)
+    at writeOrBuffer (node:internal/streams/writable:570:12)
+    at _write (node:internal/streams/writable:499:10)

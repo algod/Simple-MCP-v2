@@ -1,0 +1,619 @@
+Pharma MCP Bridge WebSocket server started on port 8080
+Started Node.js MCP server: sort
+Started Node.js MCP server: multiply
+Started Python MCP server: pharma
+MCP Server [sort]: Sort CSV MCP Server is running
+MCP Server [multiply]: Multiply CSV MCP Server is running
+Python MCP Server [pharma]: 2025-09-03 23:14:29,310 - __main__ - INFO - Real ML Pharma Drivers MCP Server started
+Python MCP Server [pharma]: 2025-09-03 23:14:29,311 - __main__ - INFO - Received request: initialize
+New WebSocket client connected
+Received from client: {
+  id: 1756955716592,
+  method: 'tools/call',
+  params: {
+    name: 'train_xgboost_model',
+    arguments: {
+      data_path: '/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/uploads/1756955716592-mock_hcp_sales_data.csv',
+      target_column: 'weekly_sales',
+      test_size: 0.2
+    }
+  }
+}
+Python MCP Server [pharma]: 2025-09-03 23:15:16,594 - __main__ - INFO - Received request: tools/call
+Python MCP Server [pharma]: 2025-09-03 23:15:16,594 - __main__ - INFO - Calling real ML tool: train_xgboost_model with args: {'data_path': '/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/uploads/1756955716592-mock_hcp_sales_data.csv', 'target_column': 'weekly_sales', 'test_size': 0.2}
+Python MCP Server [pharma]: 2025-09-03 23:15:16,594 - tools.train_model - INFO - Loading data from /Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/uploads/1756955716592-mock_hcp_sales_data.csv
+Python MCP Server [pharma]: 2025-09-03 23:15:16,598 - utils.data_processor - INFO - Loaded data with shape: (104, 25)
+Python MCP Server [pharma]: 2025-09-03 23:15:16,598 - tools.train_model - INFO - Creating pharmaceutical features
+Python MCP Server [pharma]: 2025-09-03 23:15:16,625 - tools.train_model - INFO - Preparing data for modeling
+Python MCP Server [pharma]: 2025-09-03 23:15:16,627 - utils.data_processor - INFO - Train set: (83, 86), Test set: (21, 86)
+Python MCP Server [pharma]: 2025-09-03 23:15:16,627 - utils.data_processor - INFO - Number of features: 86
+2025-09-03 23:15:16,627 - tools.train_model - INFO - Training XGBoost model
+Python MCP Server [pharma]: 2025-09-03 23:15:17,043 - tools.train_model - INFO - Calculating performance metrics
+Python MCP Server [pharma]: 2025-09-03 23:15:17,045 - tools.train_model - INFO - Model training completed. Test RMSE: 583.26
+Received from client: {
+  id: 1756955739783,
+  method: 'tools/call',
+  params: {
+    name: 'generate_drivers_analysis',
+    arguments: {
+      data_path: '/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/uploads/1756955739782-mock_hcp_sales_data.csv',
+      use_optimized_model: false,
+      top_n_features: 10
+    }
+  }
+}
+Python MCP Server [pharma]: 2025-09-03 23:15:39,783 - __main__ - INFO - Received request: tools/call
+Python MCP Server [pharma]: 2025-09-03 23:15:39,783 - __main__ - INFO - Calling real ML tool: generate_drivers_analysis with args: {'data_path': '/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/uploads/1756955739782-mock_hcp_sales_data.csv', 'use_optimized_model': False, 'top_n_features': 10}
+Python MCP Server [pharma]: 2025-09-03 23:15:39,784 - utils.data_processor - INFO - Loaded data with shape: (104, 25)
+Python MCP Server [pharma]: 2025-09-03 23:15:39,806 - tools.analyze - INFO - Creating SHAP TreeExplainer
+Python MCP Server [pharma]: 2025-09-03 23:15:39,820 - tools.analyze - INFO - Calculating SHAP values
+Python MCP Server [pharma]: 2025-09-03 23:15:39,830 - tools.analyze - INFO - Generating SHAP summary plot
+Python MCP Server [pharma]: 2025-09-03 23:15:40,185 - tools.analyze - INFO - Generating dependence plots
+Received from client: {
+  id: 1756955749844,
+  method: 'tools/call',
+  params: {
+    name: 'create_executive_report',
+    arguments: {
+      output_path: '/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/report_1756955749844.html',
+      include_technical_appendix: true
+    }
+  }
+}
+Python MCP Server [pharma]: 2025-09-03 23:15:49,845 - __main__ - INFO - Received request: tools/call
+Python MCP Server [pharma]: 2025-09-03 23:15:49,845 - __main__ - INFO - Calling real ML tool: create_executive_report with args: {'output_path': '/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/report_1756955749844.html', 'include_technical_appendix': True}
+Python MCP Server [pharma]: 2025-09-03 23:15:49,845 - utils.report_generator - INFO - Report generated successfully at /Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/report_1756955749844.html
+Received from client: {
+  id: 1756956774086,
+  method: 'tools/call',
+  params: {
+    name: 'train_xgboost_model',
+    arguments: {
+      data_path: '/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/uploads/1756956774085-mock_hcp_sales_data.csv',
+      target_column: 'weekly_sales',
+      test_size: 0.2
+    }
+  }
+}
+Python MCP Server [pharma]: 2025-09-03 23:32:54,093 - __main__ - INFO - Received request: tools/call
+Python MCP Server [pharma]: 2025-09-03 23:32:54,094 - __main__ - INFO - Calling real ML tool: train_xgboost_model with args: {'data_path': '/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/uploads/1756956774085-mock_hcp_sales_data.csv', 'target_column': 'weekly_sales', 'test_size': 0.2}
+2025-09-03 23:32:54,094 - tools.train_model - INFO - Loading data from /Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/uploads/1756956774085-mock_hcp_sales_data.csv
+Python MCP Server [pharma]: 2025-09-03 23:32:54,114 - utils.data_processor - INFO - Loaded data with shape: (104, 25)
+2025-09-03 23:32:54,114 - tools.train_model - INFO - Creating pharmaceutical features
+Python MCP Server [pharma]: 2025-09-03 23:32:54,149 - tools.train_model - INFO - Preparing data for modeling
+Python MCP Server [pharma]: 2025-09-03 23:32:54,151 - utils.data_processor - INFO - Train set: (83, 86), Test set: (21, 86)
+Python MCP Server [pharma]: 2025-09-03 23:32:54,151 - utils.data_processor - INFO - Number of features: 86
+2025-09-03 23:32:54,151 - tools.train_model - INFO - Training XGBoost model
+Python MCP Server [pharma]: 2025-09-03 23:32:54,565 - tools.train_model - INFO - Calculating performance metrics
+Python MCP Server [pharma]: 2025-09-03 23:32:54,567 - tools.train_model - INFO - Model training completed. Test RMSE: 583.26
+Received from client: {
+  id: 1756956779121,
+  method: 'tools/call',
+  params: {
+    name: 'optimize_hyperparameters',
+    arguments: {
+      data_path: '/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/uploads/1756956779120-mock_hcp_sales_data.csv',
+      target_column: 'weekly_sales',
+      n_trials: 50,
+      cv_folds: 5
+    }
+  }
+}
+Python MCP Server [pharma]: 2025-09-03 23:32:59,122 - __main__ - INFO - Received request: tools/call
+Python MCP Server [pharma]: 2025-09-03 23:32:59,122 - __main__ - INFO - Calling real ML tool: optimize_hyperparameters with args: {'data_path': '/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/uploads/1756956779120-mock_hcp_sales_data.csv', 'target_column': 'weekly_sales', 'n_trials': 50, 'cv_folds': 5}
+Python MCP Server [pharma]: 2025-09-03 23:32:59,125 - utils.data_processor - INFO - Loaded data with shape: (104, 25)
+Python MCP Server [pharma]: 2025-09-03 23:32:59,164 - utils.data_processor - INFO - Train set: (83, 86), Test set: (21, 86)
+Python MCP Server [pharma]: 2025-09-03 23:32:59,165 - utils.data_processor - INFO - Number of features: 86
+Python MCP Server [pharma]: 2025-09-03 23:32:59,166 - tools.optimize - INFO - Starting optimization with 50 trials
+Python MCP Server [pharma]: [W 2025-09-03 23:32:59,167] Trial 0 failed with parameters: {'n_estimators': 450, 'max_depth': 10, 'learning_rate': 0.06504856968981275, 'min_child_weight': 12, 'subsample': 0.55, 'colsample_bytree': 0.55, 'gamma': 0.0} because of the following error: ValueError('The `low` value must be larger than 0 for a log distribution (low=0, high=2.0).').
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 77, in objective
+    'reg_alpha': trial.suggest_float('reg_alpha', 0, 2.0, log=True),
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/trial/_trial.py", line 160, in suggest_float
+    distribution = FloatDistribution(low, high, log=log, step=step)
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/distributions.py", line 152, in __init__
+    raise ValueError(
+ValueError: The `low` value must be larger than 0 for a log distribution (low=0, high=2.0).
+Python MCP Server [pharma]: [W 2025-09-03 23:32:59,178] Trial 0 failed with value None.
+2025-09-03 23:32:59,178 - tools.optimize - ERROR - Error in optimization: The `low` value must be larger than 0 for a log distribution (low=0, high=2.0).
+Python MCP Server [pharma]: 2025-09-03 23:32:59,178 - __main__ - ERROR - Real ML tool execution error: The `low` value must be larger than 0 for a log distribution (low=0, high=2.0).
+Traceback (most recent call last):
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 196, in handle_tools_call
+    result = await tool_func(**arguments)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 133, in optimize_xgboost_params
+    study.optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/study.py", line 490, in optimize
+    _optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 63, in _optimize
+    _optimize_sequential(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 160, in _optimize_sequential
+    frozen_trial_id = _run_trial(study, func, catch)
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 258, in _run_trial
+    raise func_err
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 77, in objective
+    'reg_alpha': trial.suggest_float('reg_alpha', 0, 2.0, log=True),
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/trial/_trial.py", line 160, in suggest_float
+    distribution = FloatDistribution(low, high, log=log, step=step)
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/distributions.py", line 152, in __init__
+    raise ValueError(
+ValueError: The `low` value must be larger than 0 for a log distribution (low=0, high=2.0).
+Python MCP Server [pharma]: 2025-09-03 23:32:59,180 - __main__ - ERROR - Error processing request: Tool 'optimize_hyperparameters' failed: The `low` value must be larger than 0 for a log distribution (low=0, high=2.0).
+Traceback (most recent call last):
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 196, in handle_tools_call
+    result = await tool_func(**arguments)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 133, in optimize_xgboost_params
+    study.optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/study.py", line 490, in optimize
+    _optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 63, in _optimize
+    _optimize_sequential(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 160, in _optimize_sequential
+    frozen_trial_id = _run_trial(study, func, catch)
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 258, in _run_trial
+    raise func_err
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 77, in objective
+    'reg_alpha': trial.suggest_float('reg_alpha', 0, 2.0, log=True),
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/trial/_trial.py", line 160, in suggest_float
+    distribution = FloatDistribution(low, high, log=log, step=step)
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/distributions.py", line 152, in __init__
+    raise ValueError(
+ValueError: The `low` value must be larger than 0 for a log distribution (low=0, high=2.0).
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 374, in process_request
+    result = await handler(params)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 233, in handle_tools_call
+    raise RuntimeError(error_msg) from e
+RuntimeError: Tool 'optimize_hyperparameters' failed: The `low` value must be larger than 0 for a log distribution (low=0, high=2.0).
+Error processing message: Error: Tool 'optimize_hyperparameters' failed: The `low` value must be larger than 0 for a log distribution (low=0, high=2.0).
+    at file:///Users/kumarayush/Projects/Simple%20MCP%20v2/gemini-chat-app/mcp-bridge-pharma.js:285:18
+    at Socket.<anonymous> (file:///Users/kumarayush/Projects/Simple%20MCP%20v2/gemini-chat-app/mcp-bridge-pharma.js:122:15)
+    at Socket.emit (node:events:508:28)
+    at addChunk (node:internal/streams/readable:559:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:510:3)
+    at Readable.push (node:internal/streams/readable:390:5)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
+Received from client: {
+  id: 1756956780687,
+  method: 'tools/call',
+  params: {
+    name: 'optimize_hyperparameters',
+    arguments: {
+      data_path: '/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/uploads/1756956780687-mock_hcp_sales_data.csv',
+      target_column: 'weekly_sales',
+      n_trials: 50,
+      cv_folds: 5
+    }
+  }
+}
+Python MCP Server [pharma]: 2025-09-03 23:33:00,689 - __main__ - INFO - Received request: tools/call
+Python MCP Server [pharma]: 2025-09-03 23:33:00,689 - __main__ - INFO - Calling real ML tool: optimize_hyperparameters with args: {'data_path': '/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/uploads/1756956780687-mock_hcp_sales_data.csv', 'target_column': 'weekly_sales', 'n_trials': 50, 'cv_folds': 5}
+Python MCP Server [pharma]: 2025-09-03 23:33:00,693 - utils.data_processor - INFO - Loaded data with shape: (104, 25)
+Python MCP Server [pharma]: 2025-09-03 23:33:00,733 - utils.data_processor - INFO - Train set: (83, 86), Test set: (21, 86)
+Python MCP Server [pharma]: 2025-09-03 23:33:00,733 - utils.data_processor - INFO - Number of features: 86
+Python MCP Server [pharma]: 2025-09-03 23:33:00,734 - tools.optimize - INFO - Starting optimization with 50 trials
+Python MCP Server [pharma]: [W 2025-09-03 23:33:00,734] Trial 0 failed with parameters: {'n_estimators': 450, 'max_depth': 10, 'learning_rate': 0.06504856968981275, 'min_child_weight': 12, 'subsample': 0.55, 'colsample_bytree': 0.55, 'gamma': 0.0} because of the following error: ValueError('The `low` value must be larger than 0 for a log distribution (low=0, high=2.0).').
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 77, in objective
+    'reg_alpha': trial.suggest_float('reg_alpha', 0, 2.0, log=True),
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/trial/_trial.py", line 160, in suggest_float
+    distribution = FloatDistribution(low, high, log=log, step=step)
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/distributions.py", line 152, in __init__
+    raise ValueError(
+ValueError: The `low` value must be larger than 0 for a log distribution (low=0, high=2.0).
+Python MCP Server [pharma]: [W 2025-09-03 23:33:00,734] Trial 0 failed with value None.
+Python MCP Server [pharma]: 2025-09-03 23:33:00,734 - tools.optimize - ERROR - Error in optimization: The `low` value must be larger than 0 for a log distribution (low=0, high=2.0).
+Python MCP Server [pharma]: 2025-09-03 23:33:00,734 - __main__ - ERROR - Real ML tool execution error: The `low` value must be larger than 0 for a log distribution (low=0, high=2.0).
+Traceback (most recent call last):
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 196, in handle_tools_call
+    result = await tool_func(**arguments)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 133, in optimize_xgboost_params
+    study.optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/study.py", line 490, in optimize
+    _optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 63, in _optimize
+    _optimize_sequential(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 160, in _optimize_sequential
+    frozen_trial_id = _run_trial(study, func, catch)
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 258, in _run_trial
+    raise func_err
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 77, in objective
+    'reg_alpha': trial.suggest_float('reg_alpha', 0, 2.0, log=True),
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/trial/_trial.py", line 160, in suggest_float
+    distribution = FloatDistribution(low, high, log=log, step=step)
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/distributions.py", line 152, in __init__
+    raise ValueError(
+ValueError: The `low` value must be larger than 0 for a log distribution (low=0, high=2.0).
+Python MCP Server [pharma]: 2025-09-03 23:33:00,734 - __main__ - ERROR - Error processing request: Tool 'optimize_hyperparameters' failed: The `low` value must be larger than 0 for a log distribution (low=0, high=2.0).
+Traceback (most recent call last):
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 196, in handle_tools_call
+    result = await tool_func(**arguments)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 133, in optimize_xgboost_params
+    study.optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/study.py", line 490, in optimize
+    _optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 63, in _optimize
+    _optimize_sequential(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 160, in _optimize_sequential
+    frozen_trial_id = _run_trial(study, func, catch)
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 258, in _run_trial
+    raise func_err
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 77, in objective
+    'reg_alpha': trial.suggest_float('reg_alpha', 0, 2.0, log=True),
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/trial/_trial.py", line 160, in suggest_float
+    distribution = FloatDistribution(low, high, log=log, step=step)
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/distributions.py", line 152, in __init__
+    raise ValueError(
+ValueError: The `low` value must be larger than 0 for a log distribution (low=0, high=2.0).
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 374, in process_request
+    result = await handler(params)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 233, in handle_tools_call
+    raise RuntimeError(error_msg) from e
+RuntimeError: Tool 'optimize_hyperparameters' failed: The `low` value must be larger than 0 for a log distribution (low=0, high=2.0).
+Error processing message: Error: Tool 'optimize_hyperparameters' failed: The `low` value must be larger than 0 for a log distribution (low=0, high=2.0).
+    at file:///Users/kumarayush/Projects/Simple%20MCP%20v2/gemini-chat-app/mcp-bridge-pharma.js:285:18
+    at Socket.<anonymous> (file:///Users/kumarayush/Projects/Simple%20MCP%20v2/gemini-chat-app/mcp-bridge-pharma.js:122:15)
+    at Socket.emit (node:events:508:28)
+    at addChunk (node:internal/streams/readable:559:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:510:3)
+    at Readable.push (node:internal/streams/readable:390:5)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
+Received from client: {
+  id: 1756956781504,
+  method: 'tools/call',
+  params: {
+    name: 'generate_drivers_analysis',
+    arguments: {
+      data_path: '/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/uploads/1756956781503-mock_hcp_sales_data.csv',
+      use_optimized_model: true,
+      top_n_features: 20
+    }
+  }
+}
+Python MCP Server [pharma]: 2025-09-03 23:33:01,505 - __main__ - INFO - Received request: tools/call
+Python MCP Server [pharma]: 2025-09-03 23:33:01,505 - __main__ - INFO - Calling real ML tool: generate_drivers_analysis with args: {'data_path': '/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/uploads/1756956781503-mock_hcp_sales_data.csv', 'use_optimized_model': True, 'top_n_features': 20}
+Python MCP Server [pharma]: 2025-09-03 23:33:01,509 - utils.data_processor - INFO - Loaded data with shape: (104, 25)
+Python MCP Server [pharma]: 2025-09-03 23:33:01,547 - tools.analyze - INFO - Creating SHAP TreeExplainer
+Python MCP Server [pharma]: 2025-09-03 23:33:01,565 - tools.analyze - INFO - Calculating SHAP values
+Python MCP Server [pharma]: 2025-09-03 23:33:01,576 - tools.analyze - INFO - Generating SHAP summary plot
+Python MCP Server [pharma]: 2025-09-03 23:33:01,855 - tools.analyze - INFO - Generating dependence plots
+Received from client: {
+  id: 1756956785118,
+  method: 'tools/call',
+  params: {
+    name: 'create_executive_report',
+    arguments: {
+      output_path: '/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/report_1756956785118.html',
+      include_technical_appendix: true
+    }
+  }
+}
+Python MCP Server [pharma]: 2025-09-03 23:33:05,119 - __main__ - INFO - Received request: tools/call
+Python MCP Server [pharma]: 2025-09-03 23:33:05,119 - __main__ - INFO - Calling real ML tool: create_executive_report with args: {'output_path': '/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/report_1756956785118.html', 'include_technical_appendix': True}
+Python MCP Server [pharma]: 2025-09-03 23:33:05,121 - utils.report_generator - INFO - Report generated successfully at /Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/report_1756956785118.html
+Received from client: {
+  id: 1756957346561,
+  method: 'tools/call',
+  params: {
+    name: 'train_xgboost_model',
+    arguments: {
+      data_path: '/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/uploads/1756957346560-mock_hcp_sales_data.csv',
+      target_column: 'weekly_sales',
+      test_size: 0.2
+    }
+  }
+}
+Python MCP Server [pharma]: 2025-09-03 23:42:26,565 - __main__ - INFO - Received request: tools/call
+Python MCP Server [pharma]: 2025-09-03 23:42:26,566 - __main__ - INFO - Calling real ML tool: train_xgboost_model with args: {'data_path': '/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/uploads/1756957346560-mock_hcp_sales_data.csv', 'target_column': 'weekly_sales', 'test_size': 0.2}
+Python MCP Server [pharma]: 2025-09-03 23:42:26,566 - tools.train_model - INFO - Loading data from /Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/uploads/1756957346560-mock_hcp_sales_data.csv
+Python MCP Server [pharma]: 2025-09-03 23:42:26,576 - utils.data_processor - INFO - Loaded data with shape: (104, 25)
+2025-09-03 23:42:26,576 - tools.train_model - INFO - Creating pharmaceutical features
+Python MCP Server [pharma]: 2025-09-03 23:42:26,610 - tools.train_model - INFO - Preparing data for modeling
+Python MCP Server [pharma]: 2025-09-03 23:42:26,612 - utils.data_processor - INFO - Train set: (83, 86), Test set: (21, 86)
+Python MCP Server [pharma]: 2025-09-03 23:42:26,612 - utils.data_processor - INFO - Number of features: 86
+2025-09-03 23:42:26,612 - tools.train_model - INFO - Training XGBoost model
+Python MCP Server [pharma]: 2025-09-03 23:42:27,026 - tools.train_model - INFO - Calculating performance metrics
+Python MCP Server [pharma]: 2025-09-03 23:42:27,027 - tools.train_model - INFO - Model training completed. Test RMSE: 583.26
+Received from client: {
+  id: 1756957358230,
+  method: 'tools/call',
+  params: {
+    name: 'optimize_hyperparameters',
+    arguments: {
+      data_path: '/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/uploads/1756957358229-mock_hcp_sales_data.csv',
+      target_column: 'weekly_sales',
+      n_trials: 50,
+      cv_folds: 5
+    }
+  }
+}
+Python MCP Server [pharma]: 2025-09-03 23:42:38,231 - __main__ - INFO - Received request: tools/call
+Python MCP Server [pharma]: 2025-09-03 23:42:38,231 - __main__ - INFO - Calling real ML tool: optimize_hyperparameters with args: {'data_path': '/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/uploads/1756957358229-mock_hcp_sales_data.csv', 'target_column': 'weekly_sales', 'n_trials': 50, 'cv_folds': 5}
+Python MCP Server [pharma]: 2025-09-03 23:42:38,234 - utils.data_processor - INFO - Loaded data with shape: (104, 25)
+Python MCP Server [pharma]: 2025-09-03 23:42:38,274 - utils.data_processor - INFO - Train set: (83, 86), Test set: (21, 86)
+Python MCP Server [pharma]: 2025-09-03 23:42:38,274 - utils.data_processor - INFO - Number of features: 86
+Python MCP Server [pharma]: 2025-09-03 23:42:38,275 - tools.optimize - INFO - Starting optimization with 50 trials
+Python MCP Server [pharma]: [W 2025-09-03 23:42:38,276] Trial 0 failed with parameters: {'n_estimators': 450, 'max_depth': 10, 'learning_rate': 0.06504856968981275, 'min_child_weight': 12, 'subsample': 0.55, 'colsample_bytree': 0.55, 'gamma': 0.0} because of the following error: ValueError('The `low` value must be larger than 0 for a log distribution (low=0, high=2.0).').
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 77, in objective
+    'reg_alpha': trial.suggest_float('reg_alpha', 0, 2.0, log=True),
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/trial/_trial.py", line 160, in suggest_float
+    distribution = FloatDistribution(low, high, log=log, step=step)
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/distributions.py", line 152, in __init__
+    raise ValueError(
+ValueError: The `low` value must be larger than 0 for a log distribution (low=0, high=2.0).
+Python MCP Server [pharma]: [W 2025-09-03 23:42:38,276] Trial 0 failed with value None.
+Python MCP Server [pharma]: 2025-09-03 23:42:38,276 - tools.optimize - ERROR - Error in optimization: The `low` value must be larger than 0 for a log distribution (low=0, high=2.0).
+Python MCP Server [pharma]: 2025-09-03 23:42:38,276 - __main__ - ERROR - Real ML tool execution error: The `low` value must be larger than 0 for a log distribution (low=0, high=2.0).
+Traceback (most recent call last):
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 196, in handle_tools_call
+    result = await tool_func(**arguments)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 133, in optimize_xgboost_params
+    study.optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/study.py", line 490, in optimize
+    _optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 63, in _optimize
+    _optimize_sequential(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 160, in _optimize_sequential
+    frozen_trial_id = _run_trial(study, func, catch)
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 258, in _run_trial
+    raise func_err
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 77, in objective
+    'reg_alpha': trial.suggest_float('reg_alpha', 0, 2.0, log=True),
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/trial/_trial.py", line 160, in suggest_float
+    distribution = FloatDistribution(low, high, log=log, step=step)
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/distributions.py", line 152, in __init__
+    raise ValueError(
+ValueError: The `low` value must be larger than 0 for a log distribution (low=0, high=2.0).
+Python MCP Server [pharma]: 2025-09-03 23:42:38,276 - __main__ - ERROR - Error processing request: Tool 'optimize_hyperparameters' failed: The `low` value must be larger than 0 for a log distribution (low=0, high=2.0).
+Traceback (most recent call last):
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 196, in handle_tools_call
+    result = await tool_func(**arguments)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 133, in optimize_xgboost_params
+    study.optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/study.py", line 490, in optimize
+    _optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 63, in _optimize
+    _optimize_sequential(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 160, in _optimize_sequential
+    frozen_trial_id = _run_trial(study, func, catch)
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 258, in _run_trial
+    raise func_err
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 77, in objective
+    'reg_alpha': trial.suggest_float('reg_alpha', 0, 2.0, log=True),
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/trial/_trial.py", line 160, in suggest_float
+    distribution = FloatDistribution(low, high, log=log, step=step)
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/distributions.py", line 152, in __init__
+    raise ValueError(
+ValueError: The `low` value must be larger than 0 for a log distribution (low=0, high=2.0).
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 374, in process_request
+    result = await handler(params)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 233, in handle_tools_call
+    raise RuntimeError(error_msg) from e
+RuntimeError: Tool 'optimize_hyperparameters' failed: The `low` value must be larger than 0 for a log distribution (low=0, high=2.0).
+Error processing message: Error: Tool 'optimize_hyperparameters' failed: The `low` value must be larger than 0 for a log distribution (low=0, high=2.0).
+    at file:///Users/kumarayush/Projects/Simple%20MCP%20v2/gemini-chat-app/mcp-bridge-pharma.js:285:18
+    at Socket.<anonymous> (file:///Users/kumarayush/Projects/Simple%20MCP%20v2/gemini-chat-app/mcp-bridge-pharma.js:122:15)
+    at Socket.emit (node:events:508:28)
+    at addChunk (node:internal/streams/readable:559:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:510:3)
+    at Readable.push (node:internal/streams/readable:390:5)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
+Received from client: {
+  id: 1756957365128,
+  method: 'tools/call',
+  params: {
+    name: 'optimize_hyperparameters',
+    arguments: {
+      data_path: '/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/uploads/1756957365127-mock_hcp_sales_data.csv',
+      target_column: 'weekly_sales',
+      n_trials: 50,
+      cv_folds: 5
+    }
+  }
+}
+Python MCP Server [pharma]: 2025-09-03 23:42:45,129 - __main__ - INFO - Received request: tools/call
+Python MCP Server [pharma]: 2025-09-03 23:42:45,130 - __main__ - INFO - Calling real ML tool: optimize_hyperparameters with args: {'data_path': '/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/uploads/1756957365127-mock_hcp_sales_data.csv', 'target_column': 'weekly_sales', 'n_trials': 50, 'cv_folds': 5}
+Python MCP Server [pharma]: 2025-09-03 23:42:45,133 - utils.data_processor - INFO - Loaded data with shape: (104, 25)
+Python MCP Server [pharma]: 2025-09-03 23:42:45,174 - utils.data_processor - INFO - Train set: (83, 86), Test set: (21, 86)
+Python MCP Server [pharma]: 2025-09-03 23:42:45,174 - utils.data_processor - INFO - Number of features: 86
+Python MCP Server [pharma]: 2025-09-03 23:42:45,174 - tools.optimize - INFO - Starting optimization with 50 trials
+Python MCP Server [pharma]: [W 2025-09-03 23:42:45,174] Trial 0 failed with parameters: {'n_estimators': 450, 'max_depth': 10, 'learning_rate': 0.06504856968981275, 'min_child_weight': 12, 'subsample': 0.55, 'colsample_bytree': 0.55, 'gamma': 0.0} because of the following error: ValueError('The `low` value must be larger than 0 for a log distribution (low=0, high=2.0).').
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 77, in objective
+    'reg_alpha': trial.suggest_float('reg_alpha', 0, 2.0, log=True),
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/trial/_trial.py", line 160, in suggest_float
+    distribution = FloatDistribution(low, high, log=log, step=step)
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/distributions.py", line 152, in __init__
+    raise ValueError(
+ValueError: The `low` value must be larger than 0 for a log distribution (low=0, high=2.0).
+Python MCP Server [pharma]: [W 2025-09-03 23:42:45,175] Trial 0 failed with value None.
+Python MCP Server [pharma]: 2025-09-03 23:42:45,175 - tools.optimize - ERROR - Error in optimization: The `low` value must be larger than 0 for a log distribution (low=0, high=2.0).
+Python MCP Server [pharma]: 2025-09-03 23:42:45,175 - __main__ - ERROR - Real ML tool execution error: The `low` value must be larger than 0 for a log distribution (low=0, high=2.0).
+Traceback (most recent call last):
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 196, in handle_tools_call
+    result = await tool_func(**arguments)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 133, in optimize_xgboost_params
+    study.optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/study.py", line 490, in optimize
+    _optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 63, in _optimize
+    _optimize_sequential(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 160, in _optimize_sequential
+    frozen_trial_id = _run_trial(study, func, catch)
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 258, in _run_trial
+    raise func_err
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 77, in objective
+    'reg_alpha': trial.suggest_float('reg_alpha', 0, 2.0, log=True),
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/trial/_trial.py", line 160, in suggest_float
+    distribution = FloatDistribution(low, high, log=log, step=step)
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/distributions.py", line 152, in __init__
+    raise ValueError(
+ValueError: The `low` value must be larger than 0 for a log distribution (low=0, high=2.0).
+Python MCP Server [pharma]: 2025-09-03 23:42:45,175 - __main__ - ERROR - Error processing request: Tool 'optimize_hyperparameters' failed: The `low` value must be larger than 0 for a log distribution (low=0, high=2.0).
+Traceback (most recent call last):
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 196, in handle_tools_call
+    result = await tool_func(**arguments)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 133, in optimize_xgboost_params
+    study.optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/study.py", line 490, in optimize
+    _optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 63, in _optimize
+    _optimize_sequential(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 160, in _optimize_sequential
+    frozen_trial_id = _run_trial(study, func, catch)
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 258, in _run_trial
+    raise func_err
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 77, in objective
+    'reg_alpha': trial.suggest_float('reg_alpha', 0, 2.0, log=True),
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/trial/_trial.py", line 160, in suggest_float
+    distribution = FloatDistribution(low, high, log=log, step=step)
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/distributions.py", line 152, in __init__
+    raise ValueError(
+ValueError: The `low` value must be larger than 0 for a log distribution (low=0, high=2.0).
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 374, in process_request
+    result = await handler(params)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 233, in handle_tools_call
+    raise RuntimeError(error_msg) from e
+RuntimeError: Tool 'optimize_hyperparameters' failed: The `low` value must be larger than 0 for a log distribution (low=0, high=2.0).
+Error processing message: Error: Tool 'optimize_hyperparameters' failed: The `low` value must be larger than 0 for a log distribution (low=0, high=2.0).
+    at file:///Users/kumarayush/Projects/Simple%20MCP%20v2/gemini-chat-app/mcp-bridge-pharma.js:285:18
+    at Socket.<anonymous> (file:///Users/kumarayush/Projects/Simple%20MCP%20v2/gemini-chat-app/mcp-bridge-pharma.js:122:15)
+    at Socket.emit (node:events:508:28)
+    at addChunk (node:internal/streams/readable:559:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:510:3)
+    at Readable.push (node:internal/streams/readable:390:5)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
+Received from client: {
+  id: 1756957394335,
+  method: 'tools/call',
+  params: {
+    name: 'optimize_hyperparameters',
+    arguments: {
+      data_path: '/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/uploads/1756957394334-mock_hcp_sales_data.csv',
+      target_column: 'weekly_sales',
+      n_trials: 50,
+      cv_folds: 5
+    }
+  }
+}
+Python MCP Server [pharma]: 2025-09-03 23:43:14,336 - __main__ - INFO - Received request: tools/call
+Python MCP Server [pharma]: 2025-09-03 23:43:14,336 - __main__ - INFO - Calling real ML tool: optimize_hyperparameters with args: {'data_path': '/Users/kumarayush/Projects/Simple MCP v2/gemini-chat-app/uploads/1756957394334-mock_hcp_sales_data.csv', 'target_column': 'weekly_sales', 'n_trials': 50, 'cv_folds': 5}
+Python MCP Server [pharma]: 2025-09-03 23:43:14,339 - utils.data_processor - INFO - Loaded data with shape: (104, 25)
+Python MCP Server [pharma]: 2025-09-03 23:43:14,378 - utils.data_processor - INFO - Train set: (83, 86), Test set: (21, 86)
+Python MCP Server [pharma]: 2025-09-03 23:43:14,378 - utils.data_processor - INFO - Number of features: 86
+Python MCP Server [pharma]: 2025-09-03 23:43:14,379 - tools.optimize - INFO - Starting optimization with 50 trials
+Python MCP Server [pharma]: [W 2025-09-03 23:43:14,379] Trial 0 failed with parameters: {'n_estimators': 450, 'max_depth': 10, 'learning_rate': 0.06504856968981275, 'min_child_weight': 12, 'subsample': 0.55, 'colsample_bytree': 0.55, 'gamma': 0.0} because of the following error: ValueError('The `low` value must be larger than 0 for a log distribution (low=0, high=2.0).').
+Traceback (most recent call last):
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 77, in objective
+    'reg_alpha': trial.suggest_float('reg_alpha', 0, 2.0, log=True),
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/trial/_trial.py", line 160, in suggest_float
+    distribution = FloatDistribution(low, high, log=log, step=step)
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/distributions.py", line 152, in __init__
+    raise ValueError(
+ValueError: The `low` value must be larger than 0 for a log distribution (low=0, high=2.0).
+Python MCP Server [pharma]: [W 2025-09-03 23:43:14,379] Trial 0 failed with value None.
+Python MCP Server [pharma]: 2025-09-03 23:43:14,379 - tools.optimize - ERROR - Error in optimization: The `low` value must be larger than 0 for a log distribution (low=0, high=2.0).
+Python MCP Server [pharma]: 2025-09-03 23:43:14,379 - __main__ - ERROR - Real ML tool execution error: The `low` value must be larger than 0 for a log distribution (low=0, high=2.0).
+Traceback (most recent call last):
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 196, in handle_tools_call
+    result = await tool_func(**arguments)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 133, in optimize_xgboost_params
+    study.optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/study.py", line 490, in optimize
+    _optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 63, in _optimize
+    _optimize_sequential(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 160, in _optimize_sequential
+    frozen_trial_id = _run_trial(study, func, catch)
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 258, in _run_trial
+    raise func_err
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 77, in objective
+    'reg_alpha': trial.suggest_float('reg_alpha', 0, 2.0, log=True),
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/trial/_trial.py", line 160, in suggest_float
+    distribution = FloatDistribution(low, high, log=log, step=step)
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/distributions.py", line 152, in __init__
+    raise ValueError(
+ValueError: The `low` value must be larger than 0 for a log distribution (low=0, high=2.0).
+Python MCP Server [pharma]: 2025-09-03 23:43:14,379 - __main__ - ERROR - Error processing request: Tool 'optimize_hyperparameters' failed: The `low` value must be larger than 0 for a log distribution (low=0, high=2.0).
+Traceback (most recent call last):
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 196, in handle_tools_call
+    result = await tool_func(**arguments)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 133, in optimize_xgboost_params
+    study.optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/study.py", line 490, in optimize
+    _optimize(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 63, in _optimize
+    _optimize_sequential(
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 160, in _optimize_sequential
+    frozen_trial_id = _run_trial(study, func, catch)
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 258, in _run_trial
+    raise func_err
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/tools/optimize.py", line 77, in objective
+    'reg_alpha': trial.suggest_float('reg_alpha', 0, 2.0, log=True),
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/trial/_trial.py", line 160, in suggest_float
+    distribution = FloatDistribution(low, high, log=log, step=step)
+  File "/Users/kumarayush/Library/Python/3.9/lib/python/site-packages/optuna/distributions.py", line 152, in __init__
+    raise ValueError(
+ValueError: The `low` value must be larger than 0 for a log distribution (low=0, high=2.0).
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 374, in process_request
+    result = await handler(params)
+  File "/Users/kumarayush/Projects/Simple MCP v2/pharma_drivers_mcp/mcp_real.py", line 233, in handle_tools_call
+    raise RuntimeError(error_msg) from e
+RuntimeError: Tool 'optimize_hyperparameters' failed: The `low` value must be larger than 0 for a log distribution (low=0, high=2.0).
+Error processing message: Error: Tool 'optimize_hyperparameters' failed: The `low` value must be larger than 0 for a log distribution (low=0, high=2.0).
+    at file:///Users/kumarayush/Projects/Simple%20MCP%20v2/gemini-chat-app/mcp-bridge-pharma.js:285:18
+    at Socket.<anonymous> (file:///Users/kumarayush/Projects/Simple%20MCP%20v2/gemini-chat-app/mcp-bridge-pharma.js:122:15)
+    at Socket.emit (node:events:508:28)
+    at addChunk (node:internal/streams/readable:559:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:510:3)
+    at Readable.push (node:internal/streams/readable:390:5)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
